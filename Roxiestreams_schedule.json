@@ -1,0 +1,289 @@
+[
+  {
+    "category": "Soccer",
+    "title": "Venezia vs Sassuolo",
+    "start_time": "December 7, 2026 9:30 AM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/soccer-streams-1",
+    "group": "Soccer",
+    "epg_id": "Soccer.Dummy.us",
+    "streams": [
+      "https://tedesco.formaturamaxi.com.br/cbssn.m3u8"
+    ],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Soccer",
+    "title": "Guiseley vs Notts County",
+    "start_time": "December 7, 2026 11:30 AM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/soccer-streams-2",
+    "group": "Soccer",
+    "epg_id": "Soccer.Dummy.us",
+    "streams": [
+      "https://tedesco.formaturamaxi.com.br/foot.m3u8"
+    ],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Soccer",
+    "title": "Fiorentina vs Cagliari",
+    "start_time": "December 7, 2026 11:45 AM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/soccer-streams-1",
+    "group": "Soccer",
+    "epg_id": "Soccer.Dummy.us",
+    "streams": [
+      "https://tedesco.formaturamaxi.com.br/cbssn.m3u8"
+    ],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Soccer",
+    "title": "Sevilla vs MÃ¡laga",
+    "start_time": "December 7, 2026 12:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/soccer-streams-3",
+    "group": "Soccer",
+    "epg_id": "Soccer.Dummy.us",
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/tnt2.m3u8"
+    ],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Soccer",
+    "title": "Hibernian vs Rangers",
+    "start_time": "December 7, 2026 12:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/soccer-streams-4",
+    "group": "Soccer",
+    "epg_id": "Soccer.Dummy.us",
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/dep.m3u8",
+      "https://admin2.formaturamaxi.com.br/prem.m3u8"
+    ],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "NFL",
+    "title": "Dallas Cowboys vs Seattle Seahawks",
+    "start_time": "Dec 7, 2026 5:15 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/nfl-streams-1",
+    "group": "Football",
+    "epg_id": "Football.Dummy.us",
+    "streams": [
+      "https://tedesco.formaturamaxi.com.br/nfl.m3u8"
+    ],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "NHL",
+    "title": "Colorado Avalanche vs New York Islanders",
+    "start_time": "December 7, 2026 10:00 AM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/nhl-streams-1",
+    "group": "Hockey",
+    "epg_id": "NHL.Hockey.Dummy.us",
+    "streams": [
+      "https://temp.formaturamaxi.com.br/nhl.m3u8"
+    ],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "NHL",
+    "title": "Columbus Blue Jackets vs Tampa Bay Lightning",
+    "start_time": "December 7, 2026 04:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/nhl-streams-2",
+    "group": "Hockey",
+    "epg_id": "NHL.Hockey.Dummy.us",
+    "streams": [
+      "https://temp.formaturamaxi.com.br/nhl2.m3u8"
+    ],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "NHL",
+    "title": "New Jersey Devils vs New York Rangers",
+    "start_time": "December 7, 2026 04:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/nhl-streams-3",
+    "group": "Hockey",
+    "epg_id": "NHL.Hockey.Dummy.us",
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/nhl3.m3u8"
+    ],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "NHL",
+    "title": "Washington Capitals vs Vancouver Canucks",
+    "start_time": "December 7, 2026 06:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/nhl-streams-4",
+    "group": "Hockey",
+    "epg_id": "NHL.Hockey.Dummy.us",
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/nhl4.m3u8"
+    ],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "WWE RAW",
+    "start_time": "December 7, 2026 5:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/wwe-streams",
+    "group": "Combat Sports",
+    "epg_id": "PPV.EVENTS.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "WWE NXT",
+    "start_time": "December 8, 2026 5:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/wwe-streams",
+    "group": "Combat Sports",
+    "epg_id": "PPV.EVENTS.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "AEW",
+    "start_time": "December 9, 2026 5:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/aew",
+    "group": "Combat Sports",
+    "epg_id": "Combat.Sports.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "The Show Before the Show",
+    "start_time": "December 10, 2026 11:00 AM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/ppv-streams-1",
+    "group": "Combat Sports",
+    "epg_id": "Combat.Sports.Dummy.us",
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/ppv.m3u8"
+    ],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "TNA",
+    "start_time": "December 10, 2026 5:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/tna",
+    "group": "Combat Sports",
+    "epg_id": "Combat.Sports.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "Project Series: Diaz vs. Chaves",
+    "start_time": "December 10, 2026 5:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/ppv-streams-2",
+    "group": "Combat Sports",
+    "epg_id": "Combat.Sports.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "FURY vs JOSHUA",
+    "start_time": "December 11, 2026 9:30 AM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/ppv-streams-1",
+    "group": "Combat Sports",
+    "epg_id": "Combat.Sports.Dummy.us",
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/ppv.m3u8"
+    ],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "PFL MENA 12: Al Khobar",
+    "start_time": "December 12, 2026 7:00 AM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/ppv-streams-1",
+    "group": "Combat Sports",
+    "epg_id": "Combat.Sports.Dummy.us",
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/ppv.m3u8"
+    ],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "Monte Carlo Showdown VII",
+    "start_time": "December 12, 2026 10:00 AM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/ppv-streams-2",
+    "group": "Combat Sports",
+    "epg_id": "Combat.Sports.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "UFC 335: Oliveira vs. Lopes",
+    "start_time": "December 12, 2026 2:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/ufc",
+    "group": "Combat Sports",
+    "epg_id": "UFC.Fight.Pass.Dummy.us",
+    "streams": [
+      "https://temp.formaturamaxi.com.br/sn.m3u8"
+    ],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "Tszyu vs. Lara",
+    "start_time": "December 12, 2026 4:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/ppv-streams-3",
+    "group": "Combat Sports",
+    "epg_id": "Combat.Sports.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Motorsports",
+    "title": "Formula 1 - Abu Dhabi Grand Prix",
+    "start_time": "December 6, 2026 5:00 AM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/f1",
+    "group": "Motorsports",
+    "epg_id": "Racing.Dummy.us",
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/f1.m3u8",
+      "https://admin2.formaturamaxi.com.br/f1alt.m3u8"
+    ],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  },
+  {
+    "category": "Motorsports",
+    "title": "Snowball Derby",
+    "start_time": "December 6, 2026 11:00 AM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/floracing-1",
+    "group": "Motorsports",
+    "epg_id": "Racing.Dummy.us",
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/flo.m3u8"
+    ],
+    "scraped_at": "2026-12-07T07:29:37Z"
+  }
+]
