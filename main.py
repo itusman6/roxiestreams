@@ -7,7 +7,7 @@ import random
 import re
 import time
 from datetime import datetime, timezone
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 
 import requests
@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
 # then: playwright install chromium
 # ---------------------------------------------------------------------------
 
-BASE_URL       = os.getenv("ROXIE_BASE", "https://roxiestreams.su")
+BASE_URL       = os.getenv("ROXIE_BASE", "https://roxiestreams.info")
 EPG_URL        = "https://epgshare01.online/epgshare01/epg_ripper_DUMMY_CHANNELS.xml.gz"
 ROXIE_TZ       = "America/Los_Angeles"
 DISPLAY_TZ     = os.getenv("DISPLAY_TZ", "Asia/Karachi")
@@ -40,13 +40,13 @@ CATEGORIES = [
 ]
 
 TV_INFO = {
-    "soccer":      ("Soccer.Dummy.us",         "Soccer",        "https://a.espncdn.com/i/leaguelogos/soccer/500/2.png"),
-    "mlb":         ("MLB.Baseball.Dummy.us",   "MLB",           "https://a.espncdn.com/i/teamlogos/leagues/500/mlb.png"),
-    "nba":         ("NBA.Basketball.Dummy.us", "NBA",           "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png"),
-    "nfl":         ("Football.Dummy.us",       "NFL",           "https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png"),
-    "nhl":         ("NHL.Hockey.Dummy.us",     "NHL",           "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png"),
-    "fighting":    ("Combat.Sports.Dummy.us",  "Fighting",      "https://a.espncdn.com/i/teamlogos/leagues/500/ufc.png"),
-    "motorsports": ("Racing.Dummy.us",         "Motorsports",   "https://a.espncdn.com/i/teamlogos/leagues/500/f1.png"),
+    "soccer":      ("Soccer.Dummy.us",         "Soccer",      "https://a.espncdn.com/i/leaguelogos/soccer/500/2.png"),
+    "mlb":         ("MLB.Baseball.Dummy.us",   "Baseball",    "https://a.espncdn.com/i/teamlogos/leagues/500/mlb.png"),
+    "nba":         ("NBA.Basketball.Dummy.us", "Basketball",  "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png"),
+    "nfl":         ("Football.Dummy.us",       "Football",    "https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png"),
+    "nhl":         ("NHL.Hockey.Dummy.us",     "Hockey",      "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png"),
+    "fighting":    ("Combat.Sports.Dummy.us",  "Fighting",    "https://a.espncdn.com/i/teamlogos/leagues/500/ufc.png"),
+    "motorsports": ("Racing.Dummy.us",         "Motorsports", "https://a.espncdn.com/i/teamlogos/leagues/500/f1.png"),
 }
 
 SPORT_EPG = {
@@ -72,11 +72,11 @@ STREAM_HEADERS = {
     "Origin": BASE_URL,
 }
 
-M3U8_REGEX         = re.compile(r'(https?://[^\s"\'<>`\\,\[\]{}|^]+\.m3u8(?:\?[^\s"\'<>`\\,\[\]{}|^]*)?)', re.I)
-MPD_REGEX          = re.compile(r'(https?://[^\s"\'<>`\\,\[\]{}|^]+\.mpd(?:\?[^\s"\'<>`\\,\[\]{}|^]*)?)', re.I)
-DOMAINS_TXT_REGEX  = re.compile(r'fetch\(\s*[\'"]([^\'"]*domains[^\'"]*\.txt)[\'"]', re.I)
-STREAM_PATH_REGEX  = re.compile(r"getRandomStream\(\s*['\"]([^'\"]+\.m3u8[^'\"]*)['\"](?:\s*,\s*['\"]([^'\"]*)['\"])?", re.I)
-SUBDOMAIN_REGEX    = re.compile(r"var\s+subdomain\s*=\s*['\"]([^'\"]+)['\"]", re.I)
+M3U8_REGEX        = re.compile(r'(https?://[^\s"\'<>`\\,\[\]{}|^]+\.m3u8(?:\?[^\s"\'<>`\\,\[\]{}|^]*)?)', re.I)
+MPD_REGEX         = re.compile(r'(https?://[^\s"\'<>`\\,\[\]{}|^]+\.mpd(?:\?[^\s"\'<>`\\,\[\]{}|^]*)?)', re.I)
+DOMAINS_TXT_REGEX = re.compile(r'fetch\(\s*[\'"]([^\'"]*domains[^\'"]*\.txt)[\'"]', re.I)
+STREAM_PATH_REGEX = re.compile(r"getRandomStream\(\s*['\"]([^'\"]+\.m3u8[^'\"]*)['\"](?:\s*,\s*['\"]([^'\"]*)['\"])?", re.I)
+SUBDOMAIN_REGEX   = re.compile(r"var\s+subdomain\s*=\s*['\"]([^'\"]+)['\"]", re.I)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 log = logging.getLogger(__name__)
@@ -85,6 +85,7 @@ SESSION = requests.Session()
 SESSION.headers.update({
     "User-Agent": UA,
     "Referer": f"{BASE_URL}/",
+    "Origin": BASE_URL,
     "Accept-Language": "en-US,en;q=0.9",
 })
 
@@ -99,19 +100,12 @@ def m3u_attr(val) -> str:
     return re.sub(r"\s+", " ", text)
 
 
-def atomic_write(filepath: str, content: str):
-    tmp_file = f"{filepath}.tmp.{os.getpid()}"
-    with open(tmp_file, "w", encoding="utf-8", newline="\n") as f:
-        f.write(content)
-    os.replace(tmp_file, filepath)
-
-
-def get_cat_info(cat_slug: str):
+def get_cat_info(cat_slug):
     info = TV_INFO.get(cat_slug)
     return info if info else (DEFAULT_EPG, DEFAULT_GROUP, DEFAULT_LOGO)
 
 
-def get_sport_epg(href_slug: str, default_epg: str) -> str:
+def get_sport_epg(href_slug, default_epg):
     slug = href_slug.strip("/").lower()
     for key, epg_id in SPORT_EPG.items():
         if key in slug:
@@ -145,40 +139,44 @@ def resolve_event_state(ts, row_soup, now: int) -> str:
         if now <= (ts + LIVE_MAX_HOURS * 3600):
             return "live"
         return "ended"
-
     tds = row_soup.find_all("td")
     if len(tds) >= 3 and "LIVE" in tds[2].get_text(strip=True).upper():
         return "live"
     return "upcoming"
 
 
-def is_hidden_tag(tag) -> bool:
-    for parent in [tag, *tag.parents]:
-        if not getattr(parent, "attrs", None):
-            continue
-        if parent.has_attr("hidden"):
-            return True
-        style = str(parent.get("style") or "").lower()
-        if re.search(r"(?:display\s*:\s*none|visibility\s*:\s*hidden)", style):
-            return True
-        classes = parent.get("class") or []
-        if isinstance(classes, str):
-            classes = classes.split()
-        if any(c.lower() in {"d-none", "hidden"} for c in classes):
-            return True
-    return False
+def fetch(url, timeout=18, referer=None):
+    try:
+        headers = {"Referer": referer or f"{BASE_URL}/", "Origin": BASE_URL}
+        r = SESSION.get(url, timeout=timeout, headers=headers, allow_redirects=True)
+        r.raise_for_status()
+        return r
+    except Exception as e:
+        log.warning(f"Fetch failed [{url}]: {e}")
+        return None
+
+
+def check_live_stream_status(url: str) -> str:
+    """
+    Only exclude explicit 404/410 dead streams in LIVE.
+    403/401/429 or datacenter timeout = 'blocked' -> KEEP (plays fine on residential IP with Referer header).
+    """
+    try:
+        r = SESSION.get(url, headers=STREAM_HEADERS, timeout=7, allow_redirects=True, stream=True)
+        code = r.status_code
+        r.close()
+        if code in (200, 206):
+            return "alive"
+        if code in (404, 410):
+            return "not_found"
+        return "blocked"
+    except Exception:
+        return "blocked"
 
 
 def decode_embedded_strings(page_html: str) -> str:
     chunks = [page_html]
     for b64 in re.findall(r'atob\(\s*[\'"]([A-Za-z0-9+/=]{16,})[\'"]\s*\)', page_html):
-        try:
-            raw = base64.b64decode(b64).decode("utf-8", errors="ignore")
-            if raw:
-                chunks.append(raw)
-        except Exception:
-            continue
-    for b64 in re.findall(r'["\'](eyJ[A-Za-z0-9+/=]{20,})["\']', page_html):
         try:
             raw = base64.b64decode(b64).decode("utf-8", errors="ignore")
             if raw:
@@ -197,7 +195,6 @@ def extract_clearkeys(page_html: str) -> dict[str, str]:
     keys = {}
     searchable = decode_embedded_strings(page_html)
 
-    # Shaka / Dash.js: clearKeys: { "kid": "key", ... }
     for block in re.findall(r"clearkeys?\s*:\s*\{([^}]*)\}", searchable, re.IGNORECASE | re.DOTALL):
         for raw_kid, raw_key in re.findall(
             r'["\']?([0-9a-fA-F-]{32,36})["\']?\s*:\s*["\']([0-9a-fA-F-]{32,36})["\']',
@@ -208,7 +205,6 @@ def extract_clearkeys(page_html: str) -> dict[str, str]:
             if kid and key:
                 keys[kid] = key
 
-    # JW Player: clearkey: { keyId: "...", key: "..." }
     for block in re.findall(r"clearkey\s*:\s*\{([^}]*)\}", searchable, re.IGNORECASE | re.DOTALL):
         m_kid = re.search(r'keyId\s*:\s*["\']([0-9a-fA-F-]{32,36})["\']', block, re.IGNORECASE)
         m_key = re.search(r'\bkey\s*:\s*["\']([0-9a-fA-F-]{32,36})["\']', block, re.IGNORECASE)
@@ -254,63 +250,14 @@ def extract_subplayer_urls(page_html: str, base_url: str) -> list[str]:
     return list(found.keys())
 
 
-def fetch(url: str, timeout: int = 20, referer: str | None = None):
-    try:
-        headers = {"Referer": referer or f"{BASE_URL}/"}
-        r = SESSION.get(url, timeout=timeout, headers=headers, allow_redirects=True)
-        r.raise_for_status()
-        return r
-    except Exception as e:
-        log.warning(f"Fetch failed [{url}]: {e}")
-        return None
-
-
-def check_live_stream_status(url: str, stream_type: str) -> str:
-    """
-    Used ONLY for LIVE events:
-      - 'alive'    : HTTP 200/206 with valid manifest
-      - 'not_found': HTTP 404/410 or HTML 404 page -> EXCLUDE
-      - 'blocked'  : HTTP 403/401/429 or datacenter timeout -> KEEP (works on residential IP)
-    """
-    try:
-        resp = requests.get(
-            url,
-            headers=STREAM_HEADERS,
-            timeout=8,
-            allow_redirects=True,
-            stream=True,
-        )
-        code = resp.status_code
-        if code in (404, 410):
-            resp.close()
-            return "not_found"
-        if code not in (200, 206):
-            resp.close()
-            return "blocked"
-
-        chunk = next(resp.iter_content(chunk_size=4096), b"")
-        resp.close()
-        text = chunk.decode("utf-8", errors="ignore").lstrip()
-        if not text:
-            return "not_found"
-
-        if stream_type == "hls":
-            return "alive" if text.startswith("#EXTM3U") else "not_found"
-        if stream_type == "dash":
-            return "alive" if ("<MPD" in text or "urn:mpeg:dash:schema:mpd" in text or "<?xml" in text) else "not_found"
-        return "alive"
-    except Exception:
-        return "blocked"
-
-
-def fetch_domains(domains_txt_url: str, page_url: str) -> list[str]:
+def fetch_domains(domains_txt_url, page_url):
     r = fetch(domains_txt_url, referer=page_url)
     if not r:
         return []
     return [d.strip() for d in r.text.strip().splitlines() if d.strip() and "." in d]
 
 
-def build_stream_urls(subdomain: str, domains: list[str], stream_path: str) -> list[str]:
+def build_stream_urls(subdomain, domains, stream_path):
     sub = subdomain.strip() if subdomain else "admin"
     path = stream_path.lstrip("/")
     if not domains:
@@ -322,7 +269,7 @@ def build_stream_urls(subdomain: str, domains: list[str], stream_path: str) -> l
 # Layer 1 – Scrape Category Pages
 # ---------------------------------------------------------------------------
 
-def scrape_category_page(cat_path: str, cat_label: str, now: int) -> list[dict]:
+def scrape_category_page(cat_path, cat_label, now: int):
     cat_slug = cat_path.strip("/").lower()
     epg_id, group, default_logo = get_cat_info(cat_slug)
     cat_url = urljoin(BASE_URL, cat_path)
@@ -337,25 +284,20 @@ def scrape_category_page(cat_path: str, cat_label: str, now: int) -> list[dict]:
     soup = BeautifulSoup(resp.text, "html.parser")
     tables = soup.select("table#eventsTable, table.schedule-table")
     if not tables:
-        log.warning(f"  No #eventsTable / .schedule-table on {cat_url}")
+        log.warning(f"  No #eventsTable on {cat_url}")
         return events
 
     for table in tables:
-        if is_hidden_tag(table):
-            continue
         tbody = table.find("tbody")
         rows = tbody.find_all("tr") if tbody else table.find_all("tr")[1:]
 
         for row in rows:
-            if is_hidden_tag(row):
-                continue
             cells = row.find_all("td")
             if not cells:
                 continue
             a_tag = cells[0].find("a", href=True)
-            if not a_tag or is_hidden_tag(a_tag):
+            if not a_tag:
                 continue
-
             title = re.sub(r"\s+", " ", a_tag.get_text(" ", strip=True)).strip()
             href = a_tag.get("href", "").strip()
             if not href or not title or href == "#" or href.lower().startswith("javascript:"):
@@ -400,14 +342,10 @@ def scrape_category_page(cat_path: str, cat_label: str, now: int) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
-# Layer 2 – Parse Pages (Static + Subplayers + Playwright) for HLS & ClearKey DASH
+# Layer 2 – Parse Pages (Static + Subplayers + Playwright)
 # ---------------------------------------------------------------------------
 
 def parse_html_blobs(pages_html: list[tuple[str, str]], domains_cache: dict) -> list[dict]:
-    """
-    Extract all HLS (.m3u8) and ClearKey DASH (.mpd) candidates from collected HTML/JS blobs.
-    Widevine/keyless .mpd streams without ClearKey are skipped.
-    """
     candidates = []
     seen_urls = set()
 
@@ -415,7 +353,7 @@ def parse_html_blobs(pages_html: list[tuple[str, str]], domains_cache: dict) -> 
         searchable = decode_embedded_strings(raw_html)
         page_keys = extract_clearkeys(searchable)
 
-        # 1) DASH (.mpd) with ClearKey
+        # 1) DASH (.mpd) with ClearKey (skip keyless Widevine-only streams)
         mpds = set(MPD_REGEX.findall(searchable))
         for m in re.findall(
             r'(?:manifest|file|src)\s*:\s*["\']([^"\']+\.mpd(?:\?[^"\']*)?)["\']',
@@ -552,7 +490,6 @@ def extract_streams_playwright(page_obj, page_url: str, domains_cache: dict) -> 
         page_obj.wait_for_timeout(1200)
         captured_pages.append((page_obj.url, page_obj.content()))
 
-        # Click stream switcher buttons (e.g. playIframePlayer('/raw/...'))
         btns = page_obj.locator("[onclick*='playIframePlayer']")
         for i in range(min(btns.count(), 8)):
             try:
@@ -593,8 +530,8 @@ def extract_streams_playwright(page_obj, page_url: str, domains_cache: dict) -> 
 
 def filter_sources_for_state(candidates: list[dict], ev_state: str) -> list[dict]:
     """
-    - UPCOMING: keep all candidate streams without 404 checks (only pick 1 random domain per pool).
-    - LIVE: exclude any 404/410 dead streams; keep 200/206 and 403 runner-blocked streams.
+    - UPCOMING: keep all streams without 404 checks (only pick 1 domain per random pool).
+    - LIVE: exclude ONLY 404/410 dead streams; KEEP 200/206 AND 403 runner-IP-blocked streams!
     """
     if ev_state != "live":
         out = []
@@ -612,11 +549,11 @@ def filter_sources_for_state(candidates: list[dict], ev_state: str) -> list[dict
     direct_candidates = [s for s in candidates if not s.get("is_random_pool")]
 
     for src in direct_candidates:
-        st = check_live_stream_status(src["url"], src["type"])
+        st = check_live_stream_status(src["url"])
         if st != "not_found":
             valid.append(src)
         else:
-            log.info(f"    [SKIP 404 LIVE] {src['type'].upper()} -> {src['url']}")
+            log.info(f"    [SKIP 404 LIVE] {src['url']}")
 
     if pool_candidates:
         sample = list(pool_candidates)
@@ -624,7 +561,7 @@ def filter_sources_for_state(candidates: list[dict], ev_state: str) -> list[dict
         chosen = None
         blocked_fallback = None
         for src in sample[:8]:
-            st = check_live_stream_status(src["url"], "hls")
+            st = check_live_stream_status(src["url"])
             if st == "alive":
                 chosen = src
                 break
@@ -656,13 +593,8 @@ def main():
     with sync_playwright() as pw:
         browser = pw.chromium.launch(
             headless=True,
-            args=[
-                "--no-sandbox",
-                "--disable-dev-shm-usage",
-                "--disable-blink-features=AutomationControlled",
-            ],
+            args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-blink-features=AutomationControlled"],
         )
-
         context = browser.new_context(
             user_agent=UA,
             viewport={"width": 1920, "height": 1080},
@@ -696,17 +628,14 @@ def main():
                 continue
 
             log.info(f"\n  ▶ [{ev_state.upper()}] {event['title']}")
-
             merged = []
             seen_u = set()
 
-            # Pass A: Static HTML + sub-players
             for s in extract_streams_static(url, domains_cache):
                 if s["url"] not in seen_u:
                     seen_u.add(s["url"])
                     merged.append(s)
 
-            # Pass B: Playwright fallback when no ClearKey DASH stream was found statically
             has_clearkey_dash = any(s["type"] == "dash" and s.get("keys") for s in merged)
             if not has_clearkey_dash:
                 for s in extract_streams_playwright(page, url, domains_cache):
@@ -714,7 +643,6 @@ def main():
                         seen_u.add(s["url"])
                         merged.append(s)
 
-            # Pass C: Filter 404s ONLY in LIVE; keep all UPCOMING streams intact
             verified = filter_sources_for_state(merged, ev_state)
             stream_cache[url] = verified
             event["streams"] = verified
@@ -722,10 +650,8 @@ def main():
         browser.close()
         log.info("\nBrowser closed.")
 
-    # Sort: Live first, then Upcoming (soonest first)
     all_events.sort(key=lambda e: (0 if e["state"] == "live" else 1, e["start"] or 0))
 
-    # Write M3U playlist with ClearKey KODIPROP & Live/Upcoming badges
     tz = ZoneInfo(DISPLAY_TZ)
     playlist_lines = [f'#EXTM3U x-tvg-url="{EPG_URL}"']
     seen_streams = set()
@@ -740,11 +666,11 @@ def main():
         state_label = "Live" if event["state"] == "live" else "Upcoming"
         badge = "[LIVE]" if state_label == "Live" else "[UPCOMING]"
         is_live_attr = "true" if state_label == "Live" else "false"
-
-        if event["start"] is not None:
-            time_str = datetime.fromtimestamp(event["start"], tz=timezone.utc).astimezone(tz).strftime(TIME_FORMAT)
-        else:
-            time_str = event["start_time"]
+        time_str = (
+            datetime.fromtimestamp(event["start"], tz=timezone.utc).astimezone(tz).strftime(TIME_FORMAT)
+            if event["start"] is not None
+            else event["start_time"]
+        )
 
         base_name = f"{event['category']}: {event['title']}"
         multi = len(srcs) > 1
@@ -784,10 +710,10 @@ def main():
             playlist_lines.append(link)
             playlist_lines.append("")
 
-    atomic_write(OUTPUT_M3U, "\n".join(playlist_lines) + "\n")
+    with open(OUTPUT_M3U, "w", encoding="utf-8") as f:
+        f.write("\n".join(playlist_lines) + "\n")
     log.info(f"\nPlaylist saved → {OUTPUT_M3U} (MPD: {mpd_total}, HLS: {hls_total}, Total: {len(seen_streams)})")
 
-    # Write JSON schedule
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     json_output = [
         {
@@ -808,7 +734,8 @@ def main():
         if ev["streams"]
     ]
 
-    atomic_write(OUTPUT_JSON, json.dumps(json_output, indent=2, ensure_ascii=False))
+    with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
+        json.dump(json_output, f, indent=2, ensure_ascii=False)
     log.info(f"Schedule saved → {OUTPUT_JSON} ({len(json_output)} events)")
 
 
