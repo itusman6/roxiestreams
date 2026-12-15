@@ -6,23 +6,33 @@
     "start_time": "December 14, 2026 3:00 AM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/wwe-streams",
+    "stream_url": "https://roxiestreams.su/wwe-streams",
     "group": "Fighting",
     "epg_id": "PPV.EVENTS.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/ufc.png",
     "sources": [
       {
         "type": "hls",
+        "url": "https://admin2.formaturamaxi.com.br/wwe.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
         "url": "https://admin.formaturamaxi.com.br/wwe.m3u8",
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "Soccer",
@@ -31,23 +41,33 @@
     "start_time": "December 14, 2026 9:00 AM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/soccer-streams-1",
+    "stream_url": "https://roxiestreams.su/soccer-streams-1",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/2.png",
     "sources": [
       {
         "type": "hls",
+        "url": "https://tedesco.formaturamaxi.com.br/beines.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
         "url": "https://tedesco.formaturamaxi.com.br/bein.m3u8",
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "Soccer",
@@ -56,23 +76,33 @@
     "start_time": "December 14, 2026 9:30 AM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/soccer-streams-2",
+    "stream_url": "https://roxiestreams.su/soccer-streams-2",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/2.png",
     "sources": [
       {
         "type": "hls",
+        "url": "https://tedesco.formaturamaxi.com.br/golazo.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
         "url": "https://admin2.formaturamaxi.com.br/beinhk.m3u8",
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NHL",
@@ -81,7 +111,7 @@
     "start_time": "December 14, 2026 11:00 AM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nhl-streams-1",
+    "stream_url": "https://roxiestreams.su/nhl-streams-1",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png",
@@ -92,12 +122,12 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "Soccer",
@@ -106,23 +136,33 @@
     "start_time": "December 14, 2026 11:45 AM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/soccer-streams-3",
+    "stream_url": "https://roxiestreams.su/soccer-streams-3",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/2.png",
     "sources": [
       {
         "type": "hls",
+        "url": "https://tedesco.formaturamaxi.com.br/golazo.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
         "url": "https://admin2.formaturamaxi.com.br/beinhk.m3u8",
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "Soccer",
@@ -131,7 +171,7 @@
     "start_time": "December 14, 2026 12:00 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/soccer-streams-4",
+    "stream_url": "https://roxiestreams.su/soccer-streams-4",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/2.png",
@@ -142,12 +182,12 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "Soccer",
@@ -156,23 +196,63 @@
     "start_time": "December 14, 2026 12:00 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/soccer-streams-5",
+    "stream_url": "https://roxiestreams.su/soccer-streams-5",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/2.png",
     "sources": [
       {
         "type": "hls",
+        "url": "https://admin2.formaturamaxi.com.br/main.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
         "url": "https://admin2.formaturamaxi.com.br/usa.m3u8",
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
+        "url": "https://tedesco.formaturamaxi.com.br/main.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
+        "url": "https://tedesco.formaturamaxi.com.br/golazo.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
+        "url": "https://admin2.formaturamaxi.com.br/beinhk.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "Soccer",
@@ -181,23 +261,33 @@
     "start_time": "December 14, 2026 12:15 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/soccer-streams-1",
+    "stream_url": "https://roxiestreams.su/soccer-streams-1",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/2.png",
     "sources": [
       {
         "type": "hls",
+        "url": "https://tedesco.formaturamaxi.com.br/beines.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
         "url": "https://tedesco.formaturamaxi.com.br/bein.m3u8",
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NBA",
@@ -206,7 +296,7 @@
     "start_time": "December 14, 2026 4:00 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nba-streams-1",
+    "stream_url": "https://roxiestreams.su/nba-streams-1",
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
@@ -217,12 +307,12 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NBA",
@@ -231,7 +321,7 @@
     "start_time": "December 14, 2026 4:00 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nba-streams-2",
+    "stream_url": "https://roxiestreams.su/nba-streams-2",
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
@@ -242,12 +332,12 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NBA",
@@ -256,7 +346,7 @@
     "start_time": "December 14, 2026 4:00 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nba-streams-3",
+    "stream_url": "https://roxiestreams.su/nba-streams-3",
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
@@ -267,12 +357,12 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NHL",
@@ -281,7 +371,7 @@
     "start_time": "December 14, 2026 04:00 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nhl-streams-2",
+    "stream_url": "https://roxiestreams.su/nhl-streams-2",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png",
@@ -292,12 +382,12 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NBA",
@@ -306,7 +396,7 @@
     "start_time": "December 14, 2026 4:30 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nba-streams-4",
+    "stream_url": "https://roxiestreams.su/nba-streams-4",
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
@@ -317,12 +407,22 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
+        "url": "https://tedesco.formaturamaxi.com.br/nba2.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NHL",
@@ -331,7 +431,7 @@
     "start_time": "December 14, 2026 04:30 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nhl-streams-3",
+    "stream_url": "https://roxiestreams.su/nhl-streams-3",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png",
@@ -342,12 +442,22 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
+        "url": "https://tedesco.formaturamaxi.com.br/nhl2.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NBA",
@@ -356,7 +466,7 @@
     "start_time": "December 14, 2026 5:00 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nba-streams-5",
+    "stream_url": "https://roxiestreams.su/nba-streams-5",
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
@@ -367,12 +477,12 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NBA",
@@ -381,7 +491,7 @@
     "start_time": "December 14, 2026 5:00 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nba-streams-6",
+    "stream_url": "https://roxiestreams.su/nba-streams-6",
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
@@ -392,12 +502,22 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
+        "url": "https://tedesco.formaturamaxi.com.br/nba5.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NBA",
@@ -406,7 +526,7 @@
     "start_time": "December 14, 2026 5:00 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nba-streams-7",
+    "stream_url": "https://roxiestreams.su/nba-streams-7",
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
@@ -417,37 +537,22 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
-      }
-    ],
-    "scraped_at": "2026-12-15T03:08:46Z"
-  },
-  {
-    "category": "Fighting",
-    "title": "WWE RAW (Double Header)",
-    "start": 1797296400,
-    "start_time": "December 14, 2026 5:00 PM",
-    "state": "live",
-    "is_live": true,
-    "stream_url": "https://roxiestreams.info/wwe-streams",
-    "group": "Fighting",
-    "epg_id": "PPV.EVENTS.Dummy.us",
-    "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/ufc.png",
-    "sources": [
+      },
       {
         "type": "hls",
-        "url": "https://admin.formaturamaxi.com.br/wwe.m3u8",
+        "url": "https://tedesco.formaturamaxi.com.br/nba5.m3u8",
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NFL",
@@ -456,7 +561,7 @@
     "start_time": "Dec 14, 2026 5:15 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nfl-streams-1",
+    "stream_url": "https://roxiestreams.su/nfl-streams-1",
     "group": "Football",
     "epg_id": "Football.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png",
@@ -469,8 +574,8 @@
         },
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       },
       {
@@ -479,12 +584,32 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
+        "url": "https://tedesco.formaturamaxi.com.br/nfl.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
+        "url": "https://admin2.formaturamaxi.com.br/nflalt.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NBA",
@@ -493,7 +618,7 @@
     "start_time": "December 14, 2026 5:30 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nba-streams-8",
+    "stream_url": "https://roxiestreams.su/nba-streams-8",
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
@@ -504,12 +629,22 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
+        "url": "https://tedesco.formaturamaxi.com.br/nba5.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NBA",
@@ -518,7 +653,7 @@
     "start_time": "December 14, 2026 6:00 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nba-streams-9",
+    "stream_url": "https://roxiestreams.su/nba-streams-9",
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
@@ -529,12 +664,12 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NBA",
@@ -543,7 +678,7 @@
     "start_time": "December 14, 2026 6:00 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nba-streams-10",
+    "stream_url": "https://roxiestreams.su/nba-streams-10",
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
@@ -554,12 +689,12 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NHL",
@@ -568,7 +703,7 @@
     "start_time": "December 14, 2026 06:00 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nhl-streams-4",
+    "stream_url": "https://roxiestreams.su/nhl-streams-4",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png",
@@ -579,12 +714,12 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NBA",
@@ -593,23 +728,33 @@
     "start_time": "December 14, 2026 7:00 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nba-streams-11",
+    "stream_url": "https://roxiestreams.su/nba-streams-11",
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
     "sources": [
       {
         "type": "hls",
-        "url": "https://admin2.formaturamaxi.com.br/nba9.m3u8",
+        "url": "https://admin2.formaturamaxi.com.br/nba11.m3u8",
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
+        "url": "https://tedesco.formaturamaxi.com.br/nba10.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   },
   {
     "category": "NHL",
@@ -618,7 +763,7 @@
     "start_time": "December 14, 2026 07:00 PM",
     "state": "live",
     "is_live": true,
-    "stream_url": "https://roxiestreams.info/nhl-streams-5",
+    "stream_url": "https://roxiestreams.su/nhl-streams-5",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "logo": "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png",
@@ -629,11 +774,21 @@
         "keys": {},
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Referer": "https://roxiestreams.info/",
-          "Origin": "https://roxiestreams.info"
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
+        }
+      },
+      {
+        "type": "hls",
+        "url": "https://admin2.formaturamaxi.com.br/nhl4.m3u8",
+        "keys": {},
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Referer": "https://roxiestreams.su/",
+          "Origin": "https://roxiestreams.su"
         }
       }
     ],
-    "scraped_at": "2026-12-15T03:08:46Z"
+    "scraped_at": "2026-12-15T03:13:43Z"
   }
 ]
