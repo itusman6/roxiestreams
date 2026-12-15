@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
 # then: playwright install chromium
 # ---------------------------------------------------------------------------
 
-BASE_URL       = os.getenv("ROXIE_BASE", "https://roxiestreams.info").rstrip("/")
+BASE_URL       = os.getenv("ROXIE_BASE", "https://roxiestreams.su").rstrip("/")
 EPG_URL        = "https://epgshare01.online/epgshare01/epg_ripper_DUMMY_CHANNELS.xml.gz"
 ROXIE_TZ       = "America/Los_Angeles"
 DISPLAY_TZ     = os.getenv("DISPLAY_TZ", "Asia/Karachi")
@@ -66,7 +66,7 @@ UA = (
     "Chrome/131.0.0.0 Safari/537.36"
 )
 
-DEFAULT_STREAM_HEADERS = {
+STREAM_HEADERS = {
     "User-Agent": UA,
     "Referer": f"{BASE_URL}/",
     "Origin": BASE_URL,
@@ -87,16 +87,9 @@ log = logging.getLogger(__name__)
 SESSION = requests.Session()
 SESSION.headers.update({
     "User-Agent": UA,
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+    "Accept": "*/*",
     "Accept-Language": "en-US,en;q=0.9",
     "Referer": f"{BASE_URL}/",
-    "Sec-Ch-Ua": '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"',
-    "Sec-Ch-Ua-Mobile": "?0",
-    "Sec-Ch-Ua-Platform": '"Windows"',
-    "Sec-Fetch-Dest": "document",
-    "Sec-Fetch-Mode": "navigate",
-    "Sec-Fetch-Site": "same-origin",
-    "Upgrade-Insecure-Requests": "1",
 })
 
 
@@ -124,12 +117,12 @@ def m3u_attr(val) -> str:
     return re.sub(r"\s+", " ", text)
 
 
-def get_cat_info(cat_slug):
+def get_cat_info(cat_slug: str):
     info = TV_INFO.get(cat_slug)
     return info if info else (DEFAULT_EPG, DEFAULT_GROUP, DEFAULT_LOGO)
 
 
-def get_sport_epg(href_slug, default_epg):
+def get_sport_epg(href_slug: str, default_epg: str) -> str:
     slug = href_slug.strip("/").lower()
     for key, epg_id in SPORT_EPG.items():
         if key in slug:
@@ -137,28 +130,59 @@ def get_sport_epg(href_slug, default_epg):
     return default_epg
 
 
-def parse_roxie_time(when_str: str):
+def parse_roxie_time(when_str: str, now: int):
     cleaned = re.sub(r"\s+", " ", str(when_str or "")).strip()
     if not cleaned:
         return None
+
+    # Pure unix timestamp (seconds or milliseconds)
+    if cleaned.isdigit():
+        val = int(cleaned)
+        return val // 1000 if val > 10_000_000_000 else val
+
+    # Strip trailing timezone labels like PST/PDT/EST/UTC
+    cleaned_no_tz = re.sub(r"\s+(?:PST|PDT|EST|EDT|CST|CDT|MST|MDT|UTC|GMT)$", "", cleaned, flags=re.I).strip()
+
     for fmt in (
         "%B %d, %Y %I:%M %p",
         "%b %d, %Y %I:%M %p",
         "%B %d, %Y %H:%M",
+        "%b %d, %Y %H:%M",
         "%Y-%m-%d %H:%M:%S",
         "%Y-%m-%d %H:%M",
+        "%Y-%m-%dT%H:%M:%S",
+        "%Y-%m-%dT%H:%M",
+        "%m/%d/%Y %I:%M %p",
+        "%m/%d/%Y %H:%M",
     ):
         try:
-            dt = datetime.strptime(cleaned, fmt).replace(tzinfo=ZoneInfo(ROXIE_TZ))
+            dt = datetime.strptime(cleaned_no_tz, fmt).replace(tzinfo=ZoneInfo(ROXIE_TZ))
             return int(dt.timestamp())
         except ValueError:
             continue
+
+    # Formats without year (e.g. "Dec 15 7:30 PM" or "December 15, 07:30 PM")
+    cur_year = datetime.fromtimestamp(now, tz=ZoneInfo(ROXIE_TZ)).year
+    for fmt in (
+        "%B %d, %I:%M %p",
+        "%b %d, %I:%M %p",
+        "%B %d %I:%M %p",
+        "%b %d %I:%M %p",
+        "%B %d %H:%M",
+        "%b %d %H:%M",
+    ):
+        try:
+            dt = datetime.strptime(f"{cleaned_no_tz} {cur_year}", f"{fmt} %Y").replace(tzinfo=ZoneInfo(ROXIE_TZ))
+            return int(dt.timestamp())
+        except ValueError:
+            continue
+
     return None
 
 
 def resolve_event_state(ts, row_soup, now: int) -> str:
-    tds = row_soup.find_all("td")
-    if len(tds) >= 3 and "LIVE" in tds[2].get_text(strip=True).upper():
+    row_text = row_soup.get_text(" ", strip=True).upper()
+    if re.search(r"\bLIVE\b", row_text):
         return "live"
     if ts is not None:
         if now < (ts - LIVE_GRACE_MIN * 60):
@@ -182,52 +206,91 @@ def sync_cookies_from_context(context):
         pass
 
 
-def fetch_text(url: str, page_obj=None, timeout: int = 18, referer: str | None = None) -> tuple[str | None, str]:
+def fetch_text(url: str, page_obj=None, timeout: int = 18, referer: str | None = None, is_api: bool = False) -> tuple[str | None, str]:
     """
-    Fetch URL via requests first; if 403/503 WAF block occurs and a Playwright
-    page is available, transparently retry via Playwright and sync cookies.
-    Returns (text_or_None, final_url).
+    Fetch HTML or API (.txt/.json) via requests first; if 403/503 occurs and
+    Playwright is available, retry via Playwright (browser fetch for APIs,
+    page.goto for HTML) and sync cookies.
     """
     ref = referer or f"{origin_of(url)}/"
     headers = {
         "Referer": ref,
-        "Sec-Fetch-Site": "same-origin" if origin_of(ref) == origin_of(url) else "cross-site",
+        "Accept": "*/*" if is_api else "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     }
+    if is_api:
+        headers["Sec-Fetch-Dest"] = "empty"
+        headers["Sec-Fetch-Mode"] = "cors"
+        headers["Sec-Fetch-Site"] = "same-origin" if origin_of(ref) == origin_of(url) else "cross-site"
+
     try:
         r = SESSION.get(url, timeout=timeout, headers=headers, allow_redirects=True)
-        if r.status_code == 200:
+        if r.status_code == 200 and r.text.strip():
             return r.text, (r.url or url)
-        log.warning(f"HTTP {r.status_code} on [{url}] — trying browser fallback")
+        log.warning(f"HTTP {r.status_code} on [{url}] — using browser fallback")
     except Exception as e:
         log.warning(f"Fetch failed [{url}]: {e}")
 
     if page_obj is not None:
         try:
-            resp = page_obj.goto(url, wait_until="domcontentloaded", timeout=25000)
-            page_obj.wait_for_timeout(1500)
-            sync_cookies_from_context(page_obj.context)
-            if resp and resp.status in (200, 304):
-                # For .txt files, extract innerText from <pre> or body
-                if url.lower().endswith(".txt"):
-                    body_txt = page_obj.evaluate("() => document.body ? document.body.innerText : ''")
-                    return body_txt, page_obj.url
-                return page_obj.content(), page_obj.url
+            if is_api:
+                # Execute fetch() inside the browser page context so Origin/Referer/Cookies match Chrome
+                if not page_obj.url or origin_of(page_obj.url) != origin_of(url):
+                    page_obj.goto(ref, wait_until="domcontentloaded", timeout=20000)
+                txt = page_obj.evaluate(
+                    """async (targetUrl) => {
+                        const res = await fetch(targetUrl, { credentials: 'include' });
+                        if (!res.ok) return null;
+                        return await res.text();
+                    }""",
+                    url,
+                )
+                if txt and txt.strip():
+                    return txt, url
+            else:
+                resp = page_obj.goto(url, wait_until="domcontentloaded", timeout=25000)
+                page_obj.wait_for_timeout(1500)
+                sync_cookies_from_context(page_obj.context)
+                if resp and resp.status in (200, 304):
+                    return page_obj.content(), page_obj.url
         except Exception as e:
             log.warning(f"Browser fallback failed [{url}]: {e}")
 
     return None, url
 
 
+def fetch_domains_from_api(domains_txt_url: str, page_url: str, page_obj=None) -> list[str]:
+    """
+    Fetch the domain list from the site's domainsz*.txt API endpoint
+    (e.g. https://roxiestreams.su/domainsz77.txt -> ['formaturamaxi.com.br']).
+    """
+    log.info(f"      Fetching domains API: {domains_txt_url}")
+    text, _ = fetch_text(domains_txt_url, page_obj=page_obj, referer=page_url, is_api=True)
+    if not text:
+        return []
+    domains = [
+        line.strip()
+        for line in text.splitlines()
+        if line.strip() and "." in line and not line.strip().startswith("<")
+    ]
+    log.info(f"      API returned {len(domains)} domain(s): {domains}")
+    return domains
+
+
 def check_live_stream_status(url: str, headers: dict) -> str:
     """
-    Only exclude explicit 404/410 dead streams in LIVE.
-    403/401/429 or datacenter timeout = 'blocked' -> KEEP (plays fine on residential IP with Referer header).
+    Used ONLY for LIVE events:
+      - 'alive'    : HTTP 200/206
+      - 'not_found': HTTP 404/410 -> EXCLUDE
+      - 'blocked'  : HTTP 403/401/429 or datacenter timeout -> KEEP (plays fine with Referer/Origin)
     """
     req_headers = {
         "User-Agent": headers.get("User-Agent", UA),
         "Referer": headers.get("Referer", f"{BASE_URL}/"),
         "Origin": headers.get("Origin", BASE_URL),
         "Accept": "*/*",
+        "Sec-Fetch-Dest": "empty",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "cross-site",
     }
     try:
         r = requests.get(url, headers=req_headers, timeout=7, allow_redirects=True, stream=True)
@@ -318,15 +381,8 @@ def extract_subplayer_urls(page_html: str, base_url: str) -> list[str]:
     return list(found.keys())
 
 
-def fetch_domains(domains_txt_url: str, page_url: str, page_obj=None) -> list[str]:
-    text, _ = fetch_text(domains_txt_url, page_obj=page_obj, referer=page_url)
-    if not text:
-        return []
-    return [d.strip() for d in text.strip().splitlines() if d.strip() and "." in d]
-
-
-def build_stream_urls(subdomain, domains, stream_path):
-    sub = subdomain.strip() if subdomain else "admin"
+def build_stream_urls(subdomain: str, domains: list[str], stream_path: str) -> list[str]:
+    sub = subdomain.strip() if subdomain else "admin2"
     path = stream_path.lstrip("/")
     if not domains:
         return [f"https://{sub}.shadow-ran.online/{path}"]
@@ -334,10 +390,10 @@ def build_stream_urls(subdomain, domains, stream_path):
 
 
 # ---------------------------------------------------------------------------
-# Layer 1 – Scrape Category Pages
+# Layer 1 – Scrape Category Pages (Live + Upcoming)
 # ---------------------------------------------------------------------------
 
-def scrape_category_page(cat_path: str, cat_label: str, now: int, page_obj=None):
+def scrape_category_page(cat_path: str, cat_label: str, now: int, page_obj=None) -> list[dict]:
     cat_slug = cat_path.strip("/").lower()
     epg_id, group, default_logo = get_cat_info(cat_slug)
     cat_url = urljoin(f"{BASE_URL}/", cat_path)
@@ -350,22 +406,33 @@ def scrape_category_page(cat_path: str, cat_label: str, now: int, page_obj=None)
         return events
 
     soup = BeautifulSoup(html_text, "html.parser")
-    tables = soup.select("table#eventsTable, table.schedule-table")
+    tables = soup.select("table#eventsTable, table.schedule-table, table")
     if not tables:
-        log.warning(f"  No #eventsTable on {final_cat_url}")
+        log.warning(f"  No events table on {final_cat_url}")
         return events
 
     for table in tables:
         tbody = table.find("tbody")
-        rows = tbody.find_all("tr") if tbody else table.find_all("tr")[1:]
+        rows = tbody.find_all("tr") if tbody else table.find_all("tr")
 
         for row in rows:
             cells = row.find_all("td")
             if not cells:
                 continue
-            a_tag = cells[0].find("a", href=True)
+
+            # Find event anchor across cells
+            a_tag = None
+            title_cell_idx = 0
+            for idx, cell in enumerate(cells):
+                cand = cell.find("a", href=True)
+                if cand and cand.get_text(strip=True):
+                    a_tag = cand
+                    title_cell_idx = idx
+                    break
+
             if not a_tag:
                 continue
+
             title = re.sub(r"\s+", " ", a_tag.get_text(" ", strip=True)).strip()
             href = a_tag.get("href", "").strip()
             if not href or not title or href == "#" or href.lower().startswith("javascript:"):
@@ -373,15 +440,35 @@ def scrape_category_page(cat_path: str, cat_label: str, now: int, page_obj=None)
             if re.match(r"^(?:no\s+events|tbd|coming\s+soon|test)", title, re.IGNORECASE):
                 continue
 
-            td_time = row.select_one("td.event-start-time") or (cells[1] if len(cells) > 1 else None)
-            when_raw = td_time.get_text(" ", strip=True) if td_time else ""
-            ts = parse_roxie_time(when_raw)
+            # Extract time from data-time/data-timestamp or adjacent cells
+            when_raw = ""
+            ts = None
+            time_el = row.select_one("[data-time], [data-timestamp], td.event-start-time")
+            if time_el:
+                attr_ts = time_el.get("data-timestamp") or time_el.get("data-time")
+                if attr_ts:
+                    ts = parse_roxie_time(str(attr_ts), now)
+                when_raw = time_el.get_text(" ", strip=True)
+                if ts is None and when_raw:
+                    ts = parse_roxie_time(when_raw, now)
+
+            if not when_raw:
+                for idx, cell in enumerate(cells):
+                    if idx == title_cell_idx:
+                        continue
+                    txt = cell.get_text(" ", strip=True)
+                    if txt and txt.upper() != "LIVE":
+                        when_raw = txt
+                        if ts is None:
+                            ts = parse_roxie_time(txt, now)
+                        if ts is not None:
+                            break
 
             state = resolve_event_state(ts, row, now)
             if state == "ended":
                 continue
 
-            dedup_key = f"{title.lower()}|{ts or when_raw}"
+            dedup_key = f"{href.lower()}|{title.lower()}"
             if dedup_key in seen:
                 continue
             seen.add(dedup_key)
@@ -396,7 +483,7 @@ def scrape_category_page(cat_path: str, cat_label: str, now: int, page_obj=None)
                 "href":       href,
                 "stream_url": urljoin(final_cat_url, href),
                 "start":      ts,
-                "start_time": when_raw or "N/A",
+                "start_time": when_raw or "Upcoming",
                 "state":      state,
                 "is_live":    state == "live",
                 "epg_id":     get_sport_epg(href, epg_id),
@@ -405,12 +492,14 @@ def scrape_category_page(cat_path: str, cat_label: str, now: int, page_obj=None)
                 "streams":    [],
             })
 
-    log.info(f"  Found {len(events)} active (Live + Upcoming) event(s)")
+    live_cnt = sum(1 for e in events if e["state"] == "live")
+    up_cnt = sum(1 for e in events if e["state"] == "upcoming")
+    log.info(f"  Found {len(events)} active event(s) (Live: {live_cnt}, Upcoming: {up_cnt})")
     return events
 
 
 # ---------------------------------------------------------------------------
-# Layer 2 – Parse Pages (Static + Subplayers + Playwright)
+# Layer 2 – Parse Pages & Resolve Domain API (Static + Playwright)
 # ---------------------------------------------------------------------------
 
 def parse_html_blobs(pages_html: list[tuple[str, str]], domains_cache: dict, page_obj=None) -> list[dict]:
@@ -464,32 +553,34 @@ def parse_html_blobs(pages_html: list[tuple[str, str]], domains_cache: dict, pag
                 "headers": hdrs,
             })
 
-        # 3) getRandomStream('path', 'sub') + domains*.txt
+        # 3) getRandomStream('wwe.m3u8', 'admin2') + fetch('domainsz77.txt') API
         domains_txt_match = DOMAINS_TXT_REGEX.search(searchable)
         subdomain_match = SUBDOMAIN_REGEX.search(searchable)
-        default_sub = subdomain_match.group(1) if subdomain_match else "admin"
+        default_sub = subdomain_match.group(1) if subdomain_match else "admin2"
 
-        for stream_path, explicit_sub in STREAM_PATH_REGEX.findall(searchable):
-            sub = explicit_sub.strip() if explicit_sub else default_sub
+        stream_calls = list(dict.fromkeys(STREAM_PATH_REGEX.findall(searchable)))
+        if stream_calls:
             if domains_txt_match:
                 txt_url = urljoin(page_url, domains_txt_match.group(1))
             else:
                 txt_url = f"{origin_of(page_url)}/domainsz77.txt"
 
-            if txt_url not in domains_cache:
-                domains_cache[txt_url] = fetch_domains(txt_url, page_url, page_obj=page_obj)
+            if txt_url not in domains_cache or not domains_cache[txt_url]:
+                domains_cache[txt_url] = fetch_domains_from_api(txt_url, page_url, page_obj=page_obj)
             domains = domains_cache[txt_url]
 
-            for candidate_url in build_stream_urls(sub, domains, stream_path):
-                if candidate_url not in seen_urls:
-                    seen_urls.add(candidate_url)
-                    candidates.append({
-                        "type": "hls",
-                        "url": candidate_url,
-                        "keys": {},
-                        "headers": hdrs,
-                        "is_random_pool": True,
-                    })
+            for stream_path, explicit_sub in stream_calls:
+                sub = explicit_sub.strip() if explicit_sub else default_sub
+                for candidate_url in build_stream_urls(sub, domains, stream_path):
+                    if candidate_url not in seen_urls:
+                        seen_urls.add(candidate_url)
+                        candidates.append({
+                            "type": "hls",
+                            "url": candidate_url,
+                            "keys": {},
+                            "headers": hdrs,
+                            "is_random_pool": True,
+                        })
 
     return candidates
 
@@ -505,7 +596,7 @@ def extract_streams_static(page_url: str, domains_cache: dict, page_obj=None) ->
             continue
         seen_pages.add(u)
 
-        text, final_u = fetch_text(u, page_obj=page_obj, referer=ref)
+        text, final_u = fetch_text(u, page_obj=page_obj, referer=ref, is_api=False)
         if not text:
             continue
         pages_html.append((final_u, text))
@@ -539,6 +630,7 @@ def extract_streams_playwright(page_obj, page_url: str, domains_cache: dict) -> 
                 lines = [l.strip() for l in response.text().splitlines() if l.strip() and "." in l]
                 if lines:
                     domains_cache[url] = lines
+                    log.info(f"      [intercept] domains API ({url}) -> {lines}")
             except Exception:
                 pass
 
@@ -603,38 +695,47 @@ def extract_streams_playwright(page_obj, page_url: str, domains_cache: dict) -> 
 
 def filter_sources_for_state(candidates: list[dict], ev_state: str) -> list[dict]:
     """
-    - UPCOMING: keep all streams without 404 checks (pick 1 domain per random pool).
+    - UPCOMING: keep ALL streams without 404 checks (pick 1 domain per subdomain/path pool).
     - LIVE: exclude ONLY 404/410 dead streams; KEEP 200/206 AND 403 runner-IP-blocked streams!
     """
     if ev_state != "live":
         out = []
-        pool_picked = False
+        seen_pool_keys = set()
         for src in candidates:
             if src.pop("is_random_pool", False):
-                if pool_picked:
+                # Keep one domain per (subdomain, path) pair so Stream 1 (admin2) & Stream 2 (admin) both survive
+                p = urlparse(src["url"])
+                sub = p.netloc.split(".")[0] if "." in p.netloc else p.netloc
+                pool_key = f"{sub}:{p.path}"
+                if pool_key in seen_pool_keys:
                     continue
-                pool_picked = True
+                seen_pool_keys.add(pool_key)
             out.append(src)
         return out
 
     valid = []
-    pool_candidates = [s for s in candidates if s.get("is_random_pool")]
-    direct_candidates = [s for s in candidates if not s.get("is_random_pool")]
+    pool_groups: dict[str, list[dict]] = {}
 
-    for src in direct_candidates:
-        st = check_live_stream_status(src["url"], src.get("headers", DEFAULT_STREAM_HEADERS))
-        if st != "not_found":
-            valid.append(src)
+    for src in candidates:
+        if src.get("is_random_pool"):
+            p = urlparse(src["url"])
+            sub = p.netloc.split(".")[0] if "." in p.netloc else p.netloc
+            pool_key = f"{sub}:{p.path}"
+            pool_groups.setdefault(pool_key, []).append(src)
         else:
-            log.info(f"    [SKIP 404 LIVE] {src['url']}")
+            st = check_live_stream_status(src["url"], src.get("headers", STREAM_HEADERS))
+            if st != "not_found":
+                valid.append(src)
+            else:
+                log.info(f"    [SKIP 404 LIVE] {src['url']}")
 
-    if pool_candidates:
-        sample = list(pool_candidates)
+    for pool_key, group_srcs in pool_groups.items():
+        sample = list(group_srcs)
         random.shuffle(sample)
         chosen = None
         blocked_fallback = None
         for src in sample[:8]:
-            st = check_live_stream_status(src["url"], src.get("headers", DEFAULT_STREAM_HEADERS))
+            st = check_live_stream_status(src["url"], src.get("headers", STREAM_HEADERS))
             if st == "alive":
                 chosen = src
                 break
@@ -686,13 +787,18 @@ def main():
         context.route("**/*", route_handler)
         page = context.new_page()
 
-        # Warm up session cookies on BASE_URL to bypass Cloudflare/WAF 403s
+        # Warm up session cookies on BASE_URL and preload domainsz77.txt API
         try:
             page.goto(f"{BASE_URL}/", wait_until="domcontentloaded", timeout=20000)
             page.wait_for_timeout(1500)
             sync_cookies_from_context(context)
         except Exception as e:
             log.warning(f"Initial warmup warning: {e}")
+
+        default_domains_api = f"{BASE_URL}/domainsz77.txt"
+        domains_cache[default_domains_api] = fetch_domains_from_api(
+            default_domains_api, f"{BASE_URL}/", page_obj=page
+        )
 
         all_events = []
         for cat_path, cat_label in CATEGORIES:
@@ -739,11 +845,18 @@ def main():
     seen_streams = set()
     mpd_total = 0
     hls_total = 0
+    live_events_ok = 0
+    up_events_ok = 0
 
     for event in all_events:
         srcs = event["streams"]
         if not srcs:
             continue
+
+        if event["state"] == "live":
+            live_events_ok += 1
+        else:
+            up_events_ok += 1
 
         state_label = "Live" if event["state"] == "live" else "Upcoming"
         badge = "[LIVE]" if state_label == "Live" else "[UPCOMING]"
@@ -794,7 +907,10 @@ def main():
 
     with open(OUTPUT_M3U, "w", encoding="utf-8") as f:
         f.write("\n".join(playlist_lines) + "\n")
-    log.info(f"\nPlaylist saved → {OUTPUT_M3U} (MPD: {mpd_total}, HLS: {hls_total}, Total: {len(seen_streams)})")
+    log.info(
+        f"\nPlaylist saved → {OUTPUT_M3U} | Live events: {live_events_ok} | "
+        f"Upcoming events: {up_events_ok} | MPD: {mpd_total} | HLS: {hls_total} | Total: {len(seen_streams)}"
+    )
 
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     json_output = [
