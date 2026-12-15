@@ -1,12 +1,9 @@
-import html
+import re
 import json
 import logging
-import os
-import re
 import time
 from datetime import datetime, timezone
 from urllib.parse import urljoin
-from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
@@ -17,14 +14,8 @@ from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
 # then: playwright install chromium
 # ---------------------------------------------------------------------------
 
-BASE_URL       = "https://roxiestreams.su"
-ROXIE_TZ       = "America/Los_Angeles"
-DISPLAY_TZ     = os.getenv("DISPLAY_TZ", "Asia/Karachi")
-TIME_FORMAT    = "%Y-%m-%d %I:%M %p"
-OUTPUT_M3U     = os.getenv("OUTPUT_M3U", "playlist.m3u")
-OUTPUT_JSON    = os.getenv("OUTPUT_JSON", "events.json")
-LIVE_GRACE_MIN = 15
-LIVE_MAX_HOURS = 18
+BASE_URL = "https://roxiestreams.su"
+EPG_URL  = "https://epgshare01.online/epgshare01/epg_ripper_DUMMY_CHANNELS.xml.gz"
 
 CATEGORIES = [
     ("/soccer",      "Soccer"),
@@ -46,17 +37,6 @@ TV_INFO = {
     "motorsports": ("Racing.Dummy.us",         "Motorsports"),
 }
 
-CATEGORY_LOGOS = {
-    "soccer":      "https://a.espncdn.com/i/leaguelogos/soccer/500/2.png",
-    "mlb":         "https://a.espncdn.com/i/teamlogos/leagues/500/mlb.png",
-    "nba":         "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
-    "nfl":         "https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png",
-    "nhl":         "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png",
-    "fighting":    "https://a.espncdn.com/i/teamlogos/leagues/500/ufc.png",
-    "motorsports": "https://a.espncdn.com/i/teamlogos/leagues/500/f1.png",
-    "default":     f"{BASE_URL}/imgs/iconn.png",
-}
-
 SPORT_EPG = {
     "f1": "Racing.Dummy.us", "motogp": "Racing.Dummy.us",
     "mxgp": "Racing.Dummy.us", "indycar": "Racing.Dummy.us",
@@ -66,18 +46,6 @@ SPORT_EPG = {
 
 DEFAULT_GROUP = "General Sports"
 DEFAULT_EPG   = "Sports.Rox.us"
-
-UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/120.0.0.0 Safari/537.36"
-)
-
-STREAM_HEADERS = {
-    "User-Agent": UA,
-    "Referer": f"{BASE_URL}/",
-    "Origin": BASE_URL,
-}
 
 # Regex to pull m3u8 URLs from anywhere
 M3U8_REGEX = re.compile(
@@ -103,7 +71,11 @@ log = logging.getLogger(__name__)
 
 SESSION = requests.Session()
 SESSION.headers.update({
-    "User-Agent": UA,
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/120.0.0.0 Safari/537.36"
+    ),
     "Referer": BASE_URL,
     "Accept-Language": "en-US,en;q=0.9",
 })
@@ -112,19 +84,6 @@ SESSION.headers.update({
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
-
-def m3u_attr(val) -> str:
-    text = html.unescape(str(val or "")).strip()
-    text = text.replace('"', "'").replace("\r", " ").replace("\n", " ")
-    return re.sub(r"\s+", " ", text)
-
-
-def atomic_write(filepath: str, content: str):
-    tmp_file = f"{filepath}.tmp.{os.getpid()}"
-    with open(tmp_file, "w", encoding="utf-8", newline="\n") as f:
-        f.write(content)
-    os.replace(tmp_file, filepath)
-
 
 def get_cat_info(cat_slug):
     info = TV_INFO.get(cat_slug)
@@ -137,38 +96,6 @@ def get_sport_epg(href_slug, default_epg):
         if key in slug:
             return epg_id
     return default_epg
-
-
-def parse_roxie_time(when_str: str):
-    cleaned = re.sub(r"\s+", " ", str(when_str or "")).strip()
-    if not cleaned:
-        return None
-    for fmt in (
-        "%B %d, %Y %I:%M %p",
-        "%b %d, %Y %I:%M %p",
-        "%B %d, %Y %H:%M",
-        "%Y-%m-%d %H:%M:%S",
-        "%Y-%m-%d %H:%M",
-    ):
-        try:
-            dt = datetime.strptime(cleaned, fmt).replace(tzinfo=ZoneInfo(ROXIE_TZ))
-            return int(dt.timestamp())
-        except ValueError:
-            continue
-    return None
-
-
-def resolve_event_state(ts, row_soup, now: int) -> str:
-    tds = row_soup.find_all("td")
-    if len(tds) >= 3 and "LIVE" in tds[2].get_text(strip=True).upper():
-        return "live"
-    if ts is not None:
-        if now < (ts - LIVE_GRACE_MIN * 60):
-            return "upcoming"
-        if now <= (ts + LIVE_MAX_HOURS * 3600):
-            return "live"
-        return "ended"
-    return "upcoming"
 
 
 def fetch(url, timeout=15, referer=None):
@@ -185,7 +112,7 @@ def fetch(url, timeout=15, referer=None):
 
 
 def check_stream(url):
-    """Verify the m3u8 URL is reachable (not 404/offline) for LIVE events."""
+    """Verify the m3u8 URL is reachable."""
     try:
         r = SESSION.head(url, timeout=7, allow_redirects=True)
         if r.status_code == 405:
@@ -237,10 +164,9 @@ def build_stream_urls(subdomain, domains, stream_path):
 # Layer 1 – scrape category pages (static HTML)
 # ---------------------------------------------------------------------------
 
-def scrape_category_page(cat_path, cat_label, now: int):
+def scrape_category_page(cat_path, cat_label):
     cat_slug      = cat_path.strip("/").lower()
     epg_id, group = get_cat_info(cat_slug)
-    default_logo  = CATEGORY_LOGOS.get(cat_slug, CATEGORY_LOGOS["default"])
     cat_url       = urljoin(BASE_URL, cat_path)
     events        = []
 
@@ -270,28 +196,16 @@ def scrape_category_page(cat_path, cat_label, now: int):
         if not href or not title:
             continue
 
-        start_raw = cells[1].get_text(strip=True) if len(cells) > 1 else "N/A"
-        ts = parse_roxie_time(start_raw)
-        state = resolve_event_state(ts, row, now)
-        if state == "ended":
-            continue
-
-        img = row.find("img", src=True)
-        logo = urljoin(cat_url, str(img["src"]).strip()) if img else default_logo
-
         events.append({
             "category":   cat_label,
             "cat_slug":   cat_slug,
             "title":      title,
             "href":       href,
             "stream_url": urljoin(BASE_URL, href),
-            "start":      ts,
-            "start_time": start_raw,
-            "state":      state,
-            "is_live":    state == "live",
+            "start_time": cells[1].get_text(strip=True) if len(cells) > 1 else "N/A",
+            "is_live":    is_live(row),
             "epg_id":     get_sport_epg(href, epg_id),
-            "group":      cat_label,
-            "logo":       logo,
+            "group":      group,
             "streams":    [],
         })
 
@@ -319,8 +233,8 @@ def extract_streams_static(page_url):
     if not r:
         return []
 
-    html_text = r.text
-    soup = BeautifulSoup(html_text, "html.parser")
+    html = r.text
+    soup = BeautifulSoup(html, "html.parser")
 
     # Collect all inline script text
     scripts_text = "\n".join(
@@ -356,7 +270,7 @@ def extract_streams_static(page_url):
     # 4) Fetch the domains list
     domains = fetch_domains(domains_txt_url, page_url)
     if not domains:
-        log.warning("      Empty domains list — using fallback only")
+        log.warning(f"      Empty domains list — using fallback only")
         domains = []  # build_stream_urls handles the fallback
 
     # 5) Build all candidate URLs
@@ -429,10 +343,12 @@ def extract_streams_playwright(page_obj, page_url):
                 captured.update(M3U8_REGEX.findall(frame.content()))
             except Exception:
                 pass
+            # JS probes inside each frame
             js_probes = [
                 "typeof hlsUrl    !== 'undefined' ? hlsUrl    : ''",
                 "typeof streamUrl !== 'undefined' ? streamUrl : ''",
                 "typeof videoSrc  !== 'undefined' ? videoSrc  : ''",
+                # Read the Clappr player source
                 """
                 (function(){
                     try{
@@ -442,6 +358,7 @@ def extract_streams_playwright(page_obj, page_url):
                     return '';
                 })()
                 """,
+                # Read from Hls.js instance
                 """
                 (function(){
                     try{
@@ -451,6 +368,7 @@ def extract_streams_playwright(page_obj, page_url):
                     return '';
                 })()
                 """,
+                # Scan all inline scripts for m3u8 patterns
                 """
                 (function(){
                     try{
@@ -495,7 +413,7 @@ def extract_streams_playwright_domains(page_obj, page_url):
     build the full matrix of all domain × stream-path combinations,
     matching exactly what the JS does.
     """
-    captured_m3u8    = set()
+    captured_m3u8   = set()
     captured_domains = []
     captured_meta    = {
         "subdomain":    None,
@@ -523,6 +441,7 @@ def extract_streams_playwright_domains(page_obj, page_url):
             try:
                 body = response.text()
                 captured_m3u8.update(M3U8_REGEX.findall(body))
+                # Also try to pull subdomain / stream path from JS responses
                 sd = SUBDOMAIN_REGEX.search(body)
                 if sd and not captured_meta["subdomain"]:
                     captured_meta["subdomain"] = sd.group(1)
@@ -612,38 +531,17 @@ def extract_streams_playwright_domains(page_obj, page_url):
     return list(captured_m3u8) + synthetic
 
 
-def emit_entry(lines: list[str], link: str, state: str, time_str: str, display: str, group: str, logo: str):
-    badge = "[LIVE]" if state == "live" else "[UPCOMING]"
-    is_live_attr = "true" if state == "live" else "false"
-    safe_title = m3u_attr(f"{badge} {time_str} - {display}")
-
-    lines.append(
-        f'#EXTINF:-1 tvg-id="" tvg-name="{safe_title}" '
-        f'group-title="{m3u_attr(group)}" tvg-logo="{m3u_attr(logo)}" '
-        f'live="{is_live_attr}",{safe_title}'
-    )
-
-    for hk, hv in STREAM_HEADERS.items():
-        if hk.lower() in {"user-agent", "referer", "origin"}:
-            lines.append(f"#EXTVLCOPT:http-{hk.lower()}={hv}")
-
-    lines.append(link)
-    lines.append("")
-
-
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
 def main():
-    now = int(time.time())
-
-    # ── Step 1: collect all active events (Live + Upcoming) ───────────────
+    # ── Step 1: collect all events ────────────────────────────────────────
     all_events = []
     for cat_path, cat_label in CATEGORIES:
-        all_events.extend(scrape_category_page(cat_path, cat_label, now))
+        all_events.extend(scrape_category_page(cat_path, cat_label))
 
-    log.info(f"\nTotal active events (Live + Upcoming): {len(all_events)}")
+    log.info(f"\nTotal events: {len(all_events)}")
 
     # ── Step 2: extract streams ───────────────────────────────────────────
     stream_cache = {}
@@ -661,7 +559,11 @@ def main():
         )
 
         context = browser.new_context(
-            user_agent=UA,
+            user_agent=(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/120.0.0.0 Safari/537.36"
+            ),
             viewport={"width": 1920, "height": 1080},
             ignore_https_errors=True,
         )
@@ -688,15 +590,13 @@ def main():
 
         for event in all_events:
             url = event["stream_url"]
-            ev_state = event["state"]
-            cache_key = f"{ev_state}|{url}"
 
-            if cache_key in stream_cache:
+            if url in stream_cache:
                 log.info(f"  ▶ (cached) {event['title']}")
-                event["streams"] = stream_cache[cache_key]
+                event["streams"] = stream_cache[url]
                 continue
 
-            log.info(f"\n  ▶ [{ev_state.upper()}] {event['title']}")
+            log.info(f"\n  ▶ {event['title']}")
             log.info(f"    {url}")
 
             raw = set()
@@ -718,112 +618,89 @@ def main():
 
             # ── Pass C: generic Playwright scan (belt-and-suspenders) ─────
             if not raw:
-                log.info("    [playwright-generic] Running fallback scan …")
+                log.info(f"    [playwright-generic] Running fallback scan …")
                 generic_urls = extract_streams_playwright(page, url)
                 raw.update(generic_urls)
 
-            # ── Verify ONLY in LIVE; keep UPCOMING candidates intact ──────
+            # ── Verify each candidate ─────────────────────────────────────
             verified = []
             if raw:
-                if ev_state == "live":
-                    log.info(f"    Verifying {len(raw)} LIVE candidate(s) …")
-                    for link in sorted(raw):
-                        if check_stream(link):
-                            log.info(f"    ✔ {link}")
-                            verified.append(link)
-                        else:
-                            log.debug(f"    ✗ 404/offline: {link}")
-                else:
-                    # Upcoming streams haven't started broadcasting yet (would return 404 now),
-                    # so keep all discovered candidate links without running check_stream().
-                    verified = sorted(raw)
-                    log.info(f"    ✔ [UPCOMING] Kept {len(verified)} stream(s) without 404 probe")
+                log.info(f"    Verifying {len(raw)} candidate(s) …")
+                for link in sorted(raw):
+                    if check_stream(link):
+                        log.info(f"    ✔ {link}")
+                        verified.append(link)
+                    else:
+                        log.debug(f"    ✗ offline: {link}")
             else:
                 log.warning(f"    No candidates found for: {event['title']}")
 
-            stream_cache[cache_key] = verified
-            event["streams"] = verified
+            stream_cache[url] = verified
+            event["streams"]  = verified
 
         browser.close()
         log.info("\nBrowser closed.")
 
-    # Sort: Live first, then Upcoming (soonest first)
-    all_events.sort(key=lambda e: (0 if e["state"] == "live" else 1, e["start"] or 0))
-
-    # ── Step 3: write M3U playlist (matching roxiestreams.info format) ────
-    tz = ZoneInfo(DISPLAY_TZ)
-    playlist_lines = ["#EXTM3U"]
+    # ── Step 3: write M3U playlist ────────────────────────────────────────
+    playlist_lines = [f'#EXTM3U x-tvg-url="{EPG_URL}"']
     seen_streams   = set()
-    live_events_ok = 0
-    up_events_ok   = 0
+    title_counter  = {}
 
     for event in all_events:
-        srcs = event["streams"]
-        if not srcs:
-            continue
-
-        state = event["state"]
-        if state == "live":
-            live_events_ok += 1
-        else:
-            up_events_ok += 1
-
-        time_str = (
-            datetime.fromtimestamp(event["start"], tz=timezone.utc).astimezone(tz).strftime(TIME_FORMAT)
-            if event["start"] is not None
-            else event["start_time"]
-        )
-        base_name = f"{event['category']}: {event['title']}"
-        group     = event["group"]
-        logo      = event.get("logo") or CATEGORY_LOGOS["default"]
-        multi     = len(srcs) > 1
-
-        for idx, link in enumerate(srcs):
+        for link in event["streams"]:
             if link in seen_streams:
                 continue
+
+            title = event["title"]
+            title_counter[title] = title_counter.get(title, 0) + 1
+            count   = title_counter[title]
+            display = title if count == 1 else f"{title} (Mirror {count - 1})"
+
+            playlist_lines.append(
+                f'#EXTINF:-1 '
+                f'tvg-id="{event["epg_id"]}" '
+                f'group-title="{event["group"]}",'
+                f'{display}'
+            )
+            playlist_lines.append(link)
             seen_streams.add(link)
 
-            suffix = f" [HLS {idx + 1}]" if multi else ""
-            emit_entry(playlist_lines, link, state, time_str, base_name + suffix, group, logo)
+    with open("Roxiestreams.m3u", "w", encoding="utf-8") as f:
+        f.write("\n".join(playlist_lines))
+    log.info(f"\nPlaylist saved → Roxiestreams.m3u  ({len(seen_streams)} streams)")
 
-    atomic_write(OUTPUT_M3U, "\n".join(playlist_lines) + "\n")
-    log.info(f"\nPlaylist saved → {OUTPUT_M3U} ({len(seen_streams)} streams)")
-
-    # ── Step 4: write JSON schedule (matching roxiestreams.info format) ───
+    # ── Step 4: write JSON schedule ───────────────────────────────────────
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     json_output = [
         {
-            "title":      ev["title"],
-            "url":        ev["stream_url"],
-            "start":      ev["start"],
-            "start_time": ev["start_time"],
-            "cat":        ev["category"],
-            "slug":       ev["cat_slug"],
-            "logo":       ev["logo"],
-            "state":      ev["state"],
-            "sources":    [
-                {
-                    "type":    "hls",
-                    "url":     link,
-                    "keys":    {},
-                    "headers": STREAM_HEADERS,
-                }
-                for link in ev["streams"]
-            ],
+            "category":    ev["category"],
+            "title":       ev["title"],
+            "start_time":  ev["start_time"],
+            "is_live":     ev["is_live"],
+            "stream_page": ev["stream_url"],
+            "group":       ev["group"],
+            "epg_id":      ev["epg_id"],
+            "streams":     ev["streams"],
+            "scraped_at":  now,
         }
         for ev in all_events
-        if ev["streams"]
     ]
 
-    atomic_write(OUTPUT_JSON, json.dumps(json_output, indent=2, ensure_ascii=False))
-    log.info(f"Schedule saved → {OUTPUT_JSON} ({len(json_output)} events)")
+    with open("Roxiestreams_schedule.json", "w", encoding="utf-8") as f:
+        json.dump(json_output, f, indent=2, ensure_ascii=False)
+    log.info(
+        f"Schedule saved → Roxiestreams_schedule.json  ({len(json_output)} events)"
+    )
 
     # ── Summary ───────────────────────────────────────────────────────────
+    live_count  = sum(1 for e in all_events if e["is_live"])
+    with_stream = sum(1 for e in all_events if e["streams"])
     log.info(
         f"\n{'='*55}\n"
         f"  Categories         : {len(CATEGORIES)}\n"
-        f"  Active Events      : {len(all_events)}\n"
-        f"  Live w/ streams    : {live_events_ok}\n"
-        f"  Upcoming w/ streams: {up_events_ok}\n"
+        f"  Events             : {len(all_events)}\n"
+        f"  Events with stream : {with_stream}\n"
+        f"  Live now           : {live_count}\n"
         f"  Total streams      : {len(seen_streams)}\n"
         f"{'='*55}"
     )
