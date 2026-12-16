@@ -7,5 +7,7 @@ https://bein-esp-xumo.amagi.tv/playlist.m3u8
 https://tedesco.formaturamaxi.com.br/golazo.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer",Arosa vs AtlÃ©tico Madrid
 https://tedesco.formaturamaxi.com.br/prem1.m3u8
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer",Napoli vs Fiorentina
+https://admin2.formaturamaxi.com.br/prem2.m3u8
 #EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey",New York Rangers vs Philadelphia Flyers
 https://tedesco.formaturamaxi.com.br/nhl.m3u8
