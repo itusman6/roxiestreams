@@ -10,7 +10,7 @@
     "streams": [
       "https://tedesco.formaturamaxi.com.br/fs2.m3u8"
     ],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "Soccer",
@@ -23,7 +23,7 @@
     "streams": [
       "https://tedesco.formaturamaxi.com.br/prem1.m3u8"
     ],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "Soccer",
@@ -36,7 +36,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/port.m3u8"
     ],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "Soccer",
@@ -49,7 +49,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/oxford.m3u8"
     ],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "Soccer",
@@ -63,7 +63,7 @@
       "https://admin2.formaturamaxi.com.br/dep.m3u8",
       "https://admin2.formaturamaxi.com.br/prem.m3u8"
     ],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "Soccer",
@@ -76,7 +76,7 @@
     "streams": [
       "https://tedesco.formaturamaxi.com.br/cbssn.m3u8"
     ],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "Soccer",
@@ -91,7 +91,7 @@
       "https://admin2.formaturamaxi.com.br/main.m3u8",
       "https://admin2.formaturamaxi.com.br/test.m3u8"
     ],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "NHL",
@@ -104,7 +104,7 @@
     "streams": [
       "https://tedesco.formaturamaxi.com.br/nhl.m3u8"
     ],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "NHL",
@@ -117,7 +117,7 @@
     "streams": [
       "https://tedesco.formaturamaxi.com.br/nhl2.m3u8"
     ],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "NHL",
@@ -130,7 +130,7 @@
     "streams": [
       "https://tedesco.formaturamaxi.com.br/nhl3.m3u8"
     ],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "NHL",
@@ -143,7 +143,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nhl4.m3u8"
     ],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "NHL",
@@ -156,7 +156,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nhl5.m3u8"
     ],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "NHL",
@@ -166,8 +166,10 @@
     "stream_page": "https://roxiestreams.su/nhl-streams-6",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/nhl6.m3u8"
+    ],
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "NHL",
@@ -177,8 +179,10 @@
     "stream_page": "https://roxiestreams.su/nhl-streams-7",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/nhl7.m3u8"
+    ],
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "NHL",
@@ -188,8 +192,10 @@
     "stream_page": "https://roxiestreams.su/nhl-streams-8",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/nhl8.m3u8"
+    ],
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "NHL",
@@ -199,8 +205,10 @@
     "stream_page": "https://roxiestreams.su/nhl-streams-9",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/nhl9.m3u8"
+    ],
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "NHL",
@@ -211,7 +219,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "NHL",
@@ -224,7 +232,7 @@
     "streams": [
       "https://tedesco.formaturamaxi.com.br/nhl.m3u8"
     ],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "Fighting",
@@ -234,8 +242,10 @@
     "stream_page": "https://roxiestreams.su/wwe-streams",
     "group": "Combat Sports",
     "epg_id": "PPV.EVENTS.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/wwe.m3u8"
+    ],
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "Motorsports",
@@ -248,7 +258,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/f1.m3u8"
     ],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "scraped_at": "2026-12-16T01:04:02Z"
   },
   {
     "category": "Motorsports",
@@ -259,6 +269,6 @@
     "group": "Motorsports",
     "epg_id": "Racing.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-16T00:04:06Z"
+    "scraped_at": "2026-12-16T01:04:02Z"
   }
 ]
