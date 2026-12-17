@@ -9,6 +9,8 @@ https://admin.formaturamaxi.com.br/beines.m3u8
 https://admin2.formaturamaxi.com.br/tnt3.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer",Brighton vs Panathinaikos
 https://admin2.formaturamaxi.com.br/tnt.m3u8
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer",Monaco vs Lincoln Red Imps
+https://admin2.formaturamaxi.com.br/monaco.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer",Paphos vs Hearts
 https://admin2.formaturamaxi.com.br/tnt2.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer",Fleetwood Town vs Everton
@@ -19,6 +21,8 @@ https://admin2.formaturamaxi.com.br/main.m3u8
 https://admin2.formaturamaxi.com.br/dep.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer",Real Ãvila vs Real Madrid (Mirror 1)
 https://admin2.formaturamaxi.com.br/prem.m3u8
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer",Granada vs Athletic Club
+https://admin2.formaturamaxi.com.br/athletic.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer",Crewe Alexandra vs Salford City
 https://admin2.formaturamaxi.com.br/foot.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer",Benfica vs Tondela
