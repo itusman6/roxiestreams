@@ -8,7 +8,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "Soccer",
@@ -21,7 +21,7 @@
     "streams": [
       "https://bein-esp-xumo.amagi.tv/playlist.m3u8"
     ],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "Soccer",
@@ -31,10 +31,8 @@
     "stream_page": "https://roxiestreams.su/soccer-streams-3",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [
-      "https://bein-esp-xumo.amagi.tv/playlist.m3u8"
-    ],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "streams": [],
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "Soccer",
@@ -45,7 +43,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "Soccer",
@@ -56,7 +54,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "Soccer",
@@ -69,7 +67,7 @@
     "streams": [
       "https://bein-esp-xumo.amagi.tv/playlist.m3u8"
     ],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "Soccer",
@@ -79,10 +77,8 @@
     "stream_page": "https://roxiestreams.su/soccer-streams-3",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [
-      "https://bein-esp-xumo.amagi.tv/playlist.m3u8"
-    ],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "streams": [],
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "Soccer",
@@ -93,7 +89,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "Soccer",
@@ -104,7 +100,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "NHL",
@@ -115,7 +111,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "NHL",
@@ -126,7 +122,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "NHL",
@@ -137,7 +133,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "NHL",
@@ -148,7 +144,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "NHL",
@@ -159,7 +155,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "NHL",
@@ -170,7 +166,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "NHL",
@@ -181,7 +177,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "NHL",
@@ -192,7 +188,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "Fighting",
@@ -203,7 +199,7 @@
     "group": "Combat Sports",
     "epg_id": "PPV.EVENTS.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "Fighting",
@@ -214,7 +210,7 @@
     "group": "Combat Sports",
     "epg_id": "Combat.Sports.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "Fighting",
@@ -225,7 +221,7 @@
     "group": "Combat Sports",
     "epg_id": "Combat.Sports.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "Motorsports",
@@ -236,7 +232,7 @@
     "group": "Motorsports",
     "epg_id": "Racing.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   },
   {
     "category": "Motorsports",
@@ -247,6 +243,6 @@
     "group": "Motorsports",
     "epg_id": "Racing.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-18T21:00:03Z"
+    "scraped_at": "2026-12-18T21:04:38Z"
   }
 ]
