@@ -57,8 +57,6 @@ https://admin2.formaturamaxi.com.br/nhl3.m3u8
 https://admin2.formaturamaxi.com.br/nhl4.m3u8
 #EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey",St. Louis Blues vs Washington Capitals
 https://admin2.formaturamaxi.com.br/nhl5.m3u8
-#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey",Los Angeles Kings vs Columbus Blue Jackets
-https://admin.formaturamaxi.com.br/nhl6.m3u8
 #EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey",Montreal Canadiens vs Minnesota Wild
 https://admin2.formaturamaxi.com.br/nhl7.m3u8
 #EXTINF:-1 tvg-id="Combat.Sports.Dummy.us" group-title="Combat Sports",PFL Lyon: Lapilus vs. McKee
@@ -71,3 +69,7 @@ https://admin2.formaturamaxi.com.br/ppv.m3u8
 https://admin2.formaturamaxi.com.br/ppv2.m3u8
 #EXTINF:-1 tvg-id="Combat.Sports.Dummy.us" group-title="Combat Sports",DEVIN HANEY vs PARO (Mirror 1)
 https://admin2.formaturamaxi.com.br/ppvalt.m3u8
+#EXTINF:-1 tvg-id="Combat.Sports.Dummy.us" group-title="Combat Sports",AEW: Worlds End
+https://admin2.formaturamaxi.com.br/aew.m3u8
+#EXTINF:-1 tvg-id="Combat.Sports.Dummy.us" group-title="Combat Sports",RAF 16: Chimaev vs. Evans
+https://admin2.formaturamaxi.com.br/ppv5.m3u8
