@@ -1,476 +1,135 @@
 [
   {
     "category": "Soccer",
-    "title": "Fiorentina vs Bologna",
-    "start_time": "December 20, 2026 3:30 AM",
+    "title": "Al Riyadh vs Al Hilal",
+    "start_time": "December 21, 2026 6:45 AM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-1",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
+    "scraped_at": "2026-12-21T08:03:40Z"
   },
   {
     "category": "Soccer",
-    "title": "Aberdeen vs Celtic",
-    "start_time": "December 20, 2026 4:00 AM",
+    "title": "Al Ittihad vs Al Shabab",
+    "start_time": "December 21, 2026 9:00 AM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-2",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
+    "scraped_at": "2026-12-21T08:03:40Z"
   },
   {
     "category": "Soccer",
-    "title": "Rayo Vallecano vs MÃ¡laga",
-    "start_time": "December 20, 2026 5:00 AM",
+    "title": "Rio Ave vs Benfica",
+    "start_time": "December 21, 2026 10:45 AM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-3",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
+    "scraped_at": "2026-12-21T08:03:40Z"
   },
   {
     "category": "Soccer",
-    "title": "Lyon vs Nancy",
-    "start_time": "December 20, 2026 5:45 AM",
+    "title": "Chelsea vs Aston Villa",
+    "start_time": "December 21, 2026 12:00 PM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-4",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
+    "scraped_at": "2026-12-21T08:03:40Z"
   },
   {
     "category": "Soccer",
-    "title": "Brighton vs Ipswich Town",
-    "start_time": "December 20, 2026 6:00 AM",
+    "title": "Athletic Club vs Real Betis",
+    "start_time": "December 21, 2026 12:00 PM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-5",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
+    "scraped_at": "2026-12-21T08:03:40Z"
   },
   {
     "category": "Soccer",
-    "title": "Nottingham Forest vs Everton",
-    "start_time": "December 20, 2026 6:00 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-6",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Sunderland vs Crystal Palace",
-    "start_time": "December 20, 2026 6:00 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-7",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Torino vs Cagliari",
-    "start_time": "December 20, 2026 6:00 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-1",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Rangers vs Hearts",
-    "start_time": "December 20, 2026 6:30 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-10",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Freiburg vs Stuttgart",
-    "start_time": "December 20, 2026 6:30 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-11",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Celta De Vigo vs AtlÃ©tico Madrid",
-    "start_time": "December 20, 2026 7:15 AM",
+    "title": "FamalicÃ£o vs Porto",
+    "start_time": "December 21, 2026 12:45 PM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-3",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Monaco vs Riviera",
-    "start_time": "December 20, 2026 8:30 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-4",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Arsenal vs Manchester United",
-    "start_time": "December 20, 2026 8:30 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-12",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Union Berlin vs Hoffenheim",
-    "start_time": "December 20, 2026 8:30 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-11",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Al Nassr vs Al Kholood",
-    "start_time": "December 20, 2026 8:55 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-13",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Genoa vs Udinese",
-    "start_time": "December 20, 2026 9:00 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-14",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Deportivo AlavÃ©s vs Elche",
-    "start_time": "December 20, 2026 9:30 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-3",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Schalke 04 vs M'gladbach",
-    "start_time": "December 20, 2026 10:30 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-11",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Atalanta vs Napoli",
-    "start_time": "December 20, 2026 11:45 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-14",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Lens vs Reipertswiller",
-    "start_time": "December 20, 2026 12:00 PM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-4",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Deportivo La CoruÃ±a vs Real Madrid",
-    "start_time": "December 20, 2026 12:00 PM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-3",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Carlos Tevez Farewell Match",
-    "start_time": "December 20, 2026 2:30 PM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-15",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
+    "scraped_at": "2026-12-21T08:03:40Z"
   },
   {
     "category": "NFL",
-    "title": "NFL RedZone",
-    "start_time": "Dec 20, 2026 10:00 AM",
+    "title": "New England Patriots vs Kansas City Chiefs",
+    "start_time": "Dec 21, 2026 5:15 PM",
     "is_live": false,
-    "stream_page": "https://roxiestreams.su/redzone",
+    "stream_page": "https://roxiestreams.su/nfl-streams-1",
     "group": "Football",
     "epg_id": "Football.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "NFL",
-    "title": "Indianapolis Colts vs Tennessee Titans",
-    "start_time": "Dec 20, 2026 10:00 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nfl-streams-2",
-    "group": "Football",
-    "epg_id": "Football.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "NFL",
-    "title": "Cleveland Browns vs New York Giants",
-    "start_time": "Dec 20, 2026 10:00 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nfl-streams-3",
-    "group": "Football",
-    "epg_id": "Football.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "NFL",
-    "title": "Baltimore Ravens vs Pittsburgh Steelers",
-    "start_time": "Dec 20, 2026 10:00 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nfl-streams-4",
-    "group": "Football",
-    "epg_id": "Football.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "NFL",
-    "title": "New Orleans Saints vs Tampa Bay Buccaneers",
-    "start_time": "Dec 20, 2026 10:00 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nfl-streams-5",
-    "group": "Football",
-    "epg_id": "Football.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "NFL",
-    "title": "Atlanta Falcons vs Washington Commanders",
-    "start_time": "Dec 20, 2026 10:00 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nfl-streams-6",
-    "group": "Football",
-    "epg_id": "Football.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "NFL",
-    "title": "Cincinnati Bengals vs Carolina Panthers",
-    "start_time": "Dec 20, 2026 10:00 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nfl-streams-7",
-    "group": "Football",
-    "epg_id": "Football.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "NFL",
-    "title": "Jacksonville Jaguars vs Houston Texans",
-    "start_time": "Dec 20, 2026 10:00 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nfl-streams-8",
-    "group": "Football",
-    "epg_id": "Football.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "NFL",
-    "title": "New York Jets vs Arizona Cardinals",
-    "start_time": "Dec 20, 2026 1:05 PM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nfl-streams-9",
-    "group": "Football",
-    "epg_id": "Football.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "NFL",
-    "title": "Denver Broncos vs Las Vegas Raiders",
-    "start_time": "Dec 20, 2026 1:25 PM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nfl-streams-10",
-    "group": "Football",
-    "epg_id": "Football.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "NFL",
-    "title": "Dallas Cowboys vs Los Angeles Rams",
-    "start_time": "Dec 20, 2026 1:25 PM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nfl-streams-11",
-    "group": "Football",
-    "epg_id": "Football.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "NFL",
-    "title": "Detroit Lions vs Minnesota Vikings",
-    "start_time": "Dec 20, 2026 5:20 PM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nfl-streams-12",
-    "group": "Football",
-    "epg_id": "Football.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
+    "scraped_at": "2026-12-21T08:03:40Z"
   },
   {
     "category": "NHL",
-    "title": "Chicago Blackhawks vs Ottawa Senators",
-    "start_time": "December 20, 2026 05:00 AM",
+    "title": "Washington Capitals vs Toronto Maple Leafs",
+    "start_time": "December 21, 2026 11:00 AM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nhl-streams-1",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
+    "scraped_at": "2026-12-21T08:03:40Z"
   },
   {
     "category": "NHL",
-    "title": "Philadelphia Flyers vs Boston Bruins",
-    "start_time": "December 20, 2026 10:00 AM",
+    "title": "St. Louis Blues vs Florida Panthers",
+    "start_time": "December 21, 2026 04:00 PM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nhl-streams-2",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
+    "scraped_at": "2026-12-21T08:03:40Z"
   },
   {
     "category": "NHL",
-    "title": "Tampa Bay Lightning vs Detroit Red Wings",
-    "start_time": "December 20, 2026 02:00 PM",
+    "title": "Columbus Blue Jackets vs Philadelphia Flyers",
+    "start_time": "December 21, 2026 04:00 PM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nhl-streams-3",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
+    "scraped_at": "2026-12-21T08:03:40Z"
   },
   {
     "category": "NHL",
-    "title": "Dallas Stars vs Winnipeg Jets",
-    "start_time": "December 20, 2026 02:00 PM",
+    "title": "Utah Mammoth vs Vancouver Canucks",
+    "start_time": "December 21, 2026 06:00 PM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nhl-streams-4",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
+    "scraped_at": "2026-12-21T08:03:40Z"
   },
   {
     "category": "NHL",
-    "title": "Los Angeles Kings vs Buffalo Sabres",
-    "start_time": "December 20, 2026 03:00 PM",
+    "title": "Carolina Hurricanes vs Vegas Golden Knights",
+    "start_time": "December 21, 2026 07:00 PM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nhl-streams-5",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "NHL",
-    "title": "Nashville Predators vs New Jersey Devils",
-    "start_time": "December 20, 2026 04:00 PM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nhl-streams-6",
-    "group": "Hockey",
-    "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "NHL",
-    "title": "New York Rangers vs New York Islanders",
-    "start_time": "December 20, 2026 04:00 PM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nhl-streams-7",
-    "group": "Hockey",
-    "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "NHL",
-    "title": "Anaheim Ducks vs Edmonton Oilers",
-    "start_time": "December 20, 2026 04:00 PM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nhl-streams-8",
-    "group": "Hockey",
-    "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
-  },
-  {
-    "category": "NHL",
-    "title": "Seattle Kraken vs Colorado Avalanche",
-    "start_time": "December 20, 2026 05:00 PM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nhl-streams-9",
-    "group": "Hockey",
-    "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
+    "scraped_at": "2026-12-21T08:03:40Z"
   },
   {
     "category": "Fighting",
@@ -481,7 +140,40 @@
     "group": "Combat Sports",
     "epg_id": "Combat.Sports.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
+    "scraped_at": "2026-12-21T08:03:40Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "WWE RAW",
+    "start_time": "December 21, 2026 5:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/wwe-streams",
+    "group": "Combat Sports",
+    "epg_id": "PPV.EVENTS.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-21T08:03:40Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "WWE NXT",
+    "start_time": "December 22, 2026 5:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/wwe-streams",
+    "group": "Combat Sports",
+    "epg_id": "PPV.EVENTS.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-21T08:03:40Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "AEW",
+    "start_time": "December 23, 2026 5:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/aew",
+    "group": "Combat Sports",
+    "epg_id": "Combat.Sports.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-21T08:03:40Z"
   },
   {
     "category": "Fighting",
@@ -492,7 +184,29 @@
     "group": "Combat Sports",
     "epg_id": "Combat.Sports.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
+    "scraped_at": "2026-12-21T08:03:40Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "TNA",
+    "start_time": "December 24, 2026 5:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/ppv-streams-2",
+    "group": "Combat Sports",
+    "epg_id": "Combat.Sports.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-21T08:03:40Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "WWE Smackdown",
+    "start_time": "December 25, 2026 5:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/wwe-streams",
+    "group": "Combat Sports",
+    "epg_id": "PPV.EVENTS.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-21T08:03:40Z"
   },
   {
     "category": "Motorsports",
@@ -503,7 +217,7 @@
     "group": "Motorsports",
     "epg_id": "Racing.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
+    "scraped_at": "2026-12-21T08:03:40Z"
   },
   {
     "category": "Motorsports",
@@ -514,6 +228,6 @@
     "group": "Motorsports",
     "epg_id": "Racing.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-21T07:07:46Z"
+    "scraped_at": "2026-12-21T08:03:40Z"
   }
 ]
