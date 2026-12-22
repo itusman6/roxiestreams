@@ -8,7 +8,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
     "category": "Soccer",
@@ -19,7 +19,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
     "category": "Soccer",
@@ -30,7 +30,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
     "category": "Soccer",
@@ -41,84 +41,139 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
     "category": "NFL",
-    "title": "New England Patriots vs Kansas City Chiefs",
-    "start_time": "Dec 21, 2026 5:15 PM",
+    "title": "Houston Texans vs Philadelphia Eagles",
+    "start_time": "Dec 24, 2026 5:15 PM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nfl-streams-1",
     "group": "Football",
     "epg_id": "Football.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
     "category": "NHL",
-    "title": "Washington Capitals vs Toronto Maple Leafs",
-    "start_time": "December 21, 2026 11:00 AM",
+    "title": "St. Louis Blues vs Tampa Bay Lightning",
+    "start_time": "December 22, 2026 04:00 PM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nhl-streams-1",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
     "category": "NHL",
-    "title": "St. Louis Blues vs Florida Panthers",
-    "start_time": "December 21, 2026 04:00 PM",
+    "title": "Boston Bruins vs New York Islanders",
+    "start_time": "December 22, 2026 04:00 PM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nhl-streams-2",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
     "category": "NHL",
-    "title": "Columbus Blue Jackets vs Philadelphia Flyers",
-    "start_time": "December 21, 2026 04:00 PM",
+    "title": "New Jersey Devils vs New York Rangers",
+    "start_time": "December 22, 2026 04:00 PM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nhl-streams-3",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
     "category": "NHL",
-    "title": "Utah Mammoth vs Vancouver Canucks",
-    "start_time": "December 21, 2026 06:00 PM",
+    "title": "Buffalo Sabres vs Pittsburgh Penguins",
+    "start_time": "December 22, 2026 04:00 PM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nhl-streams-4",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
     "category": "NHL",
-    "title": "Carolina Hurricanes vs Vegas Golden Knights",
-    "start_time": "December 21, 2026 07:00 PM",
+    "title": "Montreal Canadiens vs Columbus Blue Jackets",
+    "start_time": "December 22, 2026 04:00 PM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nhl-streams-5",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
-    "category": "Fighting",
-    "title": "WWE RAW",
-    "start_time": "December 21, 2026 4:00 PM",
+    "category": "NHL",
+    "title": "Toronto Maple Leafs vs Detroit Red Wings",
+    "start_time": "December 22, 2026 04:00 PM",
     "is_live": false,
-    "stream_page": "https://roxiestreams.su/wwe-streams",
-    "group": "Combat Sports",
-    "epg_id": "PPV.EVENTS.Dummy.us",
+    "stream_page": "https://roxiestreams.su/nhl-streams-6",
+    "group": "Hockey",
+    "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
+  },
+  {
+    "category": "NHL",
+    "title": "Winnipeg Jets vs Nashville Predators",
+    "start_time": "December 22, 2026 05:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/nhl-streams-7",
+    "group": "Hockey",
+    "epg_id": "NHL.Hockey.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-22T09:04:23Z"
+  },
+  {
+    "category": "NHL",
+    "title": "Calgary Flames vs Dallas Stars",
+    "start_time": "December 22, 2026 05:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/nhl-streams-8",
+    "group": "Hockey",
+    "epg_id": "NHL.Hockey.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-22T09:04:23Z"
+  },
+  {
+    "category": "NHL",
+    "title": "Los Angeles Kings vs Minnesota Wild",
+    "start_time": "December 22, 2026 05:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/nhl-streams-9",
+    "group": "Hockey",
+    "epg_id": "NHL.Hockey.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-22T09:04:23Z"
+  },
+  {
+    "category": "NHL",
+    "title": "Vegas Golden Knights vs Anaheim Ducks",
+    "start_time": "December 22, 2026 06:30 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/nhl-streams-10",
+    "group": "Hockey",
+    "epg_id": "NHL.Hockey.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-22T09:04:23Z"
+  },
+  {
+    "category": "NHL",
+    "title": "San Jose Sharks vs Seattle Kraken",
+    "start_time": "December 22, 2026 06:40 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/nhl-streams-11",
+    "group": "Hockey",
+    "epg_id": "NHL.Hockey.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
     "category": "Fighting",
@@ -129,7 +184,7 @@
     "group": "Combat Sports",
     "epg_id": "PPV.EVENTS.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
     "category": "Fighting",
@@ -140,7 +195,7 @@
     "group": "Combat Sports",
     "epg_id": "Combat.Sports.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
     "category": "Fighting",
@@ -151,7 +206,7 @@
     "group": "Combat Sports",
     "epg_id": "Combat.Sports.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
     "category": "Fighting",
@@ -162,7 +217,7 @@
     "group": "Combat Sports",
     "epg_id": "Combat.Sports.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
     "category": "Fighting",
@@ -173,7 +228,18 @@
     "group": "Combat Sports",
     "epg_id": "PPV.EVENTS.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "WWE RAW",
+    "start_time": "December 28, 2026 5:00 PM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/wwe-streams",
+    "group": "Combat Sports",
+    "epg_id": "PPV.EVENTS.Dummy.us",
+    "streams": [],
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
     "category": "Motorsports",
@@ -184,7 +250,7 @@
     "group": "Motorsports",
     "epg_id": "Racing.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
   },
   {
     "category": "Motorsports",
@@ -195,6 +261,6 @@
     "group": "Motorsports",
     "epg_id": "Racing.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T08:03:21Z"
+    "scraped_at": "2026-12-22T09:04:23Z"
   }
 ]
