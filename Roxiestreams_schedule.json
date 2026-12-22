@@ -1,69 +1,47 @@
 [
   {
     "category": "Soccer",
-    "title": "Al Riyadh vs Al Hilal",
-    "start_time": "December 21, 2026 6:45 AM",
+    "title": "Barnet vs Leicester City",
+    "start_time": "December 22, 2026 11:00 AM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-1",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "Soccer",
-    "title": "Al Ittihad vs Al Shabab",
-    "start_time": "December 21, 2026 9:00 AM",
+    "title": "Mansfield Town vs Leyton Orient",
+    "start_time": "December 22, 2026 11:45 AM",
     "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-1",
+    "stream_page": "https://roxiestreams.su/soccer-streams-2",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "Soccer",
-    "title": "Rio Ave vs Benfica",
-    "start_time": "December 21, 2026 10:45 AM",
+    "title": "Inter Milan vs Lazio",
+    "start_time": "December 22, 2026 12:00 PM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-3",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "Soccer",
-    "title": "Chelsea vs Aston Villa",
-    "start_time": "December 21, 2026 12:00 PM",
+    "title": "Sporting CP vs Estoril",
+    "start_time": "December 22, 2026 12:45 PM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-4",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "Athletic Club vs Real Betis",
-    "start_time": "December 21, 2026 12:00 PM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-5",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
-  },
-  {
-    "category": "Soccer",
-    "title": "FamalicÃ£o vs Porto",
-    "start_time": "December 21, 2026 12:45 PM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/soccer-streams-3",
-    "group": "Soccer",
-    "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "NFL",
@@ -74,7 +52,7 @@
     "group": "Football",
     "epg_id": "Football.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "NHL",
@@ -85,7 +63,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "NHL",
@@ -96,7 +74,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "NHL",
@@ -107,7 +85,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "NHL",
@@ -118,7 +96,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "NHL",
@@ -129,7 +107,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "Fighting",
@@ -140,7 +118,7 @@
     "group": "Combat Sports",
     "epg_id": "PPV.EVENTS.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "Fighting",
@@ -151,7 +129,7 @@
     "group": "Combat Sports",
     "epg_id": "PPV.EVENTS.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "Fighting",
@@ -162,7 +140,7 @@
     "group": "Combat Sports",
     "epg_id": "Combat.Sports.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "Fighting",
@@ -173,7 +151,7 @@
     "group": "Combat Sports",
     "epg_id": "Combat.Sports.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "Fighting",
@@ -184,7 +162,7 @@
     "group": "Combat Sports",
     "epg_id": "Combat.Sports.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "Fighting",
@@ -195,7 +173,7 @@
     "group": "Combat Sports",
     "epg_id": "PPV.EVENTS.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "Motorsports",
@@ -206,7 +184,7 @@
     "group": "Motorsports",
     "epg_id": "Racing.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   },
   {
     "category": "Motorsports",
@@ -217,6 +195,6 @@
     "group": "Motorsports",
     "epg_id": "Racing.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-22T07:03:15Z"
+    "scraped_at": "2026-12-22T08:03:21Z"
   }
 ]
