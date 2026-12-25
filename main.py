@@ -39,6 +39,7 @@ EPG_URL = os.getenv(
 )
 OUTPUT_M3U = os.getenv("OUTPUT_M3U", "Roxiestreams.m3u")
 OUTPUT_JSON = os.getenv("OUTPUT_JSON", "Roxiestreams_schedule.json")
+OUTPUT_MPD_QUEUE = os.getenv("OUTPUT_MPD_QUEUE", "mpd_needs_keys.json")
 KEYS_SIDECAR = os.getenv("KEYS_SIDECAR", "clearkey_overrides.json")
 USE_REQUESTS = os.getenv("USE_REQUESTS", "0") == "1"
 VERIFY_WORKERS = 16
@@ -89,7 +90,6 @@ SUBDOMAIN_REGEX = re.compile(
     r"(?:var|let|const)\s+subdomain\s*=\s*['\"]([^'\"]+)['\"]",
     re.IGNORECASE,
 )
-PSSH_REGEX = re.compile(r"<cenc:pssh[^>]*>([^<]+)</cenc:pssh>", re.IGNORECASE)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -272,7 +272,7 @@ def looks_like_manifest(text: str, url: str) -> bool:
     low = t.lower()
     if "<html" in low or "<!doctype html" in low or "403 forbidden" in low or "404 not found" in low:
         return False
-    if ".mpd" in low_url(url) or "<mpd" in t:
+    if ".mpd" in (url or "").lower() or "<mpd" in t:
         return "<MPD" in t or "urn:mpeg:dash:schema:mpd" in t
     if not t.startswith("#EXTM3U"):
         return False
@@ -283,12 +283,7 @@ def looks_like_manifest(text: str, url: str) -> bool:
     )
 
 
-def low_url(url: str) -> str:
-    return (url or "").lower()
-
-
 def check_stream(url, cookies: dict | None = None, referer: str | None = None) -> tuple[bool, str]:
-    """Verify the manifest URL returns 200/206 with valid HLS/DASH content."""
     variants = [stream_headers_for(url, referer=referer)]
     fallback = stream_headers_for(url, referer=None)
     if fallback != variants[0]:
@@ -343,29 +338,23 @@ def verify_urls_parallel(
         return []
 
     alive = set()
-    reasons = {}
     with ThreadPoolExecutor(max_workers=min(VERIFY_WORKERS, len(unique))) as pool:
         futs = {pool.submit(check_stream, u, cookies, referer): u for u in unique}
         for fut in as_completed(futs):
             u = futs[fut]
             try:
-                ok, reason = fut.result()
-            except Exception as exc:
-                ok, reason = False, f"fut_err:{type(exc).__name__}"
-            reasons[u] = reason
+                ok, _ = fut.result()
+            except Exception:
+                ok = False
             if ok:
                 alive.add(u)
 
     for u in unique:
         if u in browser_ok_urls:
             alive.add(u)
-            reasons[u] = "ok_browser"
 
-    if not alive:
-        sample = ", ".join(reasons[u] for u in sorted(unique)[:4])
-        log.info(f"    Probe reasons: {sample}")
-
-    return sorted(alive)
+    # Prefer direct HLS (.m3u8) first, then DASH (.mpd)
+    return sorted(alive, key=lambda u: (1 if ".mpd" in u.lower() else 0, u))
 
 
 def is_live(row_soup):
@@ -376,22 +365,15 @@ def is_live(row_soup):
     return "LIVE" in row_text and "UPCOMING" not in row_text
 
 
-# ---------------------------------------------------------------------------
-# Domains & URL builder
-# ---------------------------------------------------------------------------
-
 def fetch_domains(domains_txt_url, page_url):
-    log.info(f"      Fetching domains list: {domains_txt_url}")
     r = fetch(domains_txt_url, referer=page_url)
     if not r:
         return []
-    domains = [
+    return [
         d.strip()
         for d in r.text.splitlines()
         if d.strip() and "." in d and " " not in d and "<" not in d
     ]
-    log.info(f"      Got {len(domains)} domain(s)")
-    return domains
 
 
 def build_stream_urls(subdomain, domains, stream_path):
@@ -401,10 +383,6 @@ def build_stream_urls(subdomain, domains, stream_path):
         urls.append(f"https://{subdomain}.shadow-ran.online/{path}")
     return urls
 
-
-# ---------------------------------------------------------------------------
-# Layer 1 – Category scraping (requests + Playwright mirror fallback)
-# ---------------------------------------------------------------------------
 
 def parse_category_html(html_text, page_url, cat_path, cat_label):
     cat_slug = cat_path.strip("/").lower()
@@ -489,10 +467,6 @@ def scrape_categories_playwright(page_obj, missing_categories):
     return results
 
 
-# ---------------------------------------------------------------------------
-# Layer 2A – Static extraction (opt-in via USE_REQUESTS=1)
-# ---------------------------------------------------------------------------
-
 def extract_streams_static(page_url):
     r = fetch(page_url)
     if not r:
@@ -521,10 +495,6 @@ def extract_streams_static(page_url):
 
     return list(candidates)
 
-
-# ---------------------------------------------------------------------------
-# Layer 2B – Playwright network, switcher & frame interception
-# ---------------------------------------------------------------------------
 
 def click_stream_switchers(page_obj):
     selectors = [
@@ -564,9 +534,9 @@ def extract_streams_playwright_domains(page_obj, page_url):
         low = u.lower()
         if re.search(r"domains[^/]*\.txt", u, re.I):
             try:
-                lines = [l.strip() for l in response.text().splitlines() if l.strip()]
-                for d in lines:
-                    if d not in captured_domains:
+                for line in response.text().splitlines():
+                    d = line.strip()
+                    if d and d not in captured_domains:
                         captured_domains.append(d)
             except Exception:
                 pass
@@ -657,10 +627,6 @@ def extract_streams_playwright_domains(page_obj, page_url):
     return list(captured_urls | set(synthetic)), browser_ok_urls, captured_keys
 
 
-# ---------------------------------------------------------------------------
-# Main
-# ---------------------------------------------------------------------------
-
 def main():
     sidecar_keys = load_sidecar_keys(KEYS_SIDECAR)
     all_events = []
@@ -740,7 +706,7 @@ def main():
                 verified = verify_urls_parallel(raw, browser_ok_urls=pw_ok, cookies=pw_cookies, referer=url)
                 log.info(f"    Live verified: {len(verified)}/{len(raw)}")
             else:
-                verified = sorted(raw)
+                verified = sorted(raw, key=lambda u: (1 if ".mpd" in u.lower() else 0, u))
 
             stream_cache[url] = verified
             keys_cache[url] = pw_keys
@@ -749,26 +715,44 @@ def main():
 
         browser.close()
 
-    final_events = [ev for ev in all_events if not (ev["is_live"] and not ev["streams"])]
-
     playlist_lines = [f'#EXTM3U x-tvg-url="{EPG_URL}"']
     seen_streams = set()
     title_counter = {}
+    missing_key_mpds = []
+    playable_count = 0
 
-    for event in final_events:
+    for event in all_events:
         tag = "[LIVE]" if event["is_live"] else "[UPCOMING]"
-        if not event["streams"]:
-            safe_title = f"{tag} {event['start_time']} - {event['title']}"
-            playlist_lines.append(
-                f'#EXTINF:-1 tvg-id="{event["epg_id"]}" '
-                f'group-title="{event["group"]}" live="false",{safe_title}'
-            )
-            playlist_lines.append(event["stream_url"])
-            continue
+        playable_links = []
 
         for link in event["streams"]:
             if link in seen_streams:
                 continue
+            if ".mpd" in link.lower():
+                keys = lookup_sidecar_keys(link, sidecar_keys) or event.get("keys_map") or {}
+                if not keys:
+                    missing_key_mpds.append({
+                        "title": event["title"],
+                        "is_live": event["is_live"],
+                        "referer": event["stream_url"],
+                        "mpd": link,
+                    })
+                    continue
+                playable_links.append((link, keys))
+            else:
+                playable_links.append((link, {}))
+
+        if not playable_links:
+            if not event["is_live"]:
+                safe_title = f"{tag} {event['start_time']} - {event['title']}"
+                playlist_lines.append(
+                    f'#EXTINF:-1 tvg-id="{event["epg_id"]}" '
+                    f'group-title="{event["group"]}" live="false",{safe_title}'
+                )
+                playlist_lines.append(event["stream_url"])
+            continue
+
+        for link, keys in playable_links:
             base_title = f"{tag} {event['start_time']} - {event['title']}"
             title_counter[base_title] = title_counter.get(base_title, 0) + 1
             count = title_counter[base_title]
@@ -785,7 +769,6 @@ def main():
             playlist_lines.append(f"#EXTVLCOPT:http-referer={hdrs['Referer']}")
             playlist_lines.append(f"#EXTVLCOPT:http-origin={hdrs['Origin']}")
 
-            keys = lookup_sidecar_keys(link, sidecar_keys) or event.get("keys_map") or {}
             if ".mpd" in link.lower() and keys:
                 for kid, key in keys.items():
                     playlist_lines.append("#KODIPROP:inputstream.adaptive.license_type=clearkey")
@@ -793,8 +776,10 @@ def main():
 
             playlist_lines.append(link)
             seen_streams.add(link)
+            playable_count += 1
 
     atomic_write(OUTPUT_M3U, "\n".join(playlist_lines) + "\n")
+    atomic_write(OUTPUT_MPD_QUEUE, json.dumps(missing_key_mpds, indent=2, ensure_ascii=False))
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     json_output = [
@@ -809,15 +794,13 @@ def main():
             "streams":     ev["streams"],
             "scraped_at":  now,
         }
-        for ev in final_events
+        for ev in all_events
     ]
     atomic_write(OUTPUT_JSON, json.dumps(json_output, indent=2, ensure_ascii=False))
 
-    live_working = sum(1 for e in final_events if e["is_live"] and e["streams"])
-    upcoming_kept = sum(1 for e in final_events if not e["is_live"])
     log.info(
-        f"Saved {OUTPUT_M3U} ({len(seen_streams)} verified streams) and {OUTPUT_JSON} "
-        f"(live working: {live_working}, upcoming kept: {upcoming_kept})"
+        f"Saved {OUTPUT_M3U} ({playable_count} playable entries, {len(missing_key_mpds)} keyless MPD queued) "
+        f"and {OUTPUT_JSON}"
     )
 
 
