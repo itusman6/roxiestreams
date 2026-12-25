@@ -39,6 +39,7 @@ OUTPUT_M3U = os.getenv("OUTPUT_M3U", "Roxiestreams.m3u")
 OUTPUT_JSON = os.getenv("OUTPUT_JSON", "Roxiestreams_schedule.json")
 VERIFY_WORKERS = 16
 USE_REQUESTS = os.getenv("USE_REQUESTS", "0") == "1"
+BROWSER_PROBE_403 = os.getenv("BROWSER_PROBE_403", "1") == "1"
 
 CATEGORIES = [
     ("/soccer", "Soccer"),
@@ -99,10 +100,6 @@ SESSION.headers.update({
 })
 WARMED_ORIGINS = set()
 
-
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
 
 def candidate_bases() -> list[str]:
     seen = set()
@@ -201,11 +198,23 @@ def fetch(url, timeout=15, referer=None):
         return None
 
 
+def looks_like_valid_m3u8(text: str) -> bool:
+    t = (text or "").lstrip()
+    if not t:
+        return False
+    low = t.lower()
+    if "<html" in low or "<!doctype html" in low or "403 forbidden" in low or "404 not found" in low:
+        return False
+    if not t.startswith("#EXTM3U"):
+        return False
+    return (
+        "#EXT-X-STREAM-INF" in t
+        or "#EXTINF" in t
+        or "#EXT-X-TARGETDURATION" in t
+    )
+
+
 def probe_m3u8(url: str, cookies: dict | None = None, referer: str | None = None) -> tuple[bool, str]:
-    """
-    Strictly keep ONLY streams that return HTTP 200/206 with a valid #EXTM3U
-    HLS manifest containing media/variant entries and no HTML error page.
-    """
     header_variants = [stream_headers_for(url, referer=referer)]
     fallback_headers = stream_headers_for(url, referer=None)
     if fallback_headers != header_variants[0]:
@@ -230,28 +239,10 @@ def probe_m3u8(url: str, cookies: dict | None = None, referer: str | None = None
 
             chunk = next(r.iter_content(chunk_size=8192), b"")
             r.close()
-            text = chunk.decode("utf-8", errors="ignore").lstrip()
-            if not text:
-                last_reason = "empty_body"
-                continue
-
-            low = text.lower()
-            if "<html" in low or "<!doctype html" in low or "403 forbidden" in low or "404 not found" in low:
-                last_reason = "html_error"
-                continue
-
-            if not text.startswith("#EXTM3U"):
-                last_reason = "not_m3u8"
-                continue
-
-            if (
-                "#EXT-X-STREAM-INF" in text
-                or "#EXTINF" in text
-                or "#EXT-X-TARGETDURATION" in text
-            ):
+            text = chunk.decode("utf-8", errors="ignore")
+            if looks_like_valid_m3u8(text):
                 return True, f"ok_{code}"
-
-            last_reason = "empty_playlist"
+            last_reason = "invalid_m3u8"
         except requests.Timeout:
             last_reason = "timeout"
         except Exception as exc:
@@ -260,7 +251,32 @@ def probe_m3u8(url: str, cookies: dict | None = None, referer: str | None = None
     return False, last_reason
 
 
-def verify_urls_parallel(urls, cookies: dict | None = None, referer: str | None = None) -> list[str]:
+def probe_m3u8_in_page(page_obj, url: str) -> bool:
+    try:
+        res = page_obj.evaluate(
+            """async (targetUrl) => {
+                try {
+                    const r = await fetch(targetUrl, { cache: 'no-store', credentials: 'include' });
+                    if (r.status !== 200 && r.status !== 206) return '';
+                    const txt = await r.text();
+                    return txt.slice(0, 8192);
+                } catch (e) {
+                    return '';
+                }
+            }""",
+            url,
+        )
+        return looks_like_valid_m3u8(res or "")
+    except Exception:
+        return False
+
+
+def verify_urls_parallel(
+    urls,
+    cookies: dict | None = None,
+    referer: str | None = None,
+    page_obj=None,
+) -> list[str]:
     unique = []
     seen = set()
     for u in urls:
@@ -286,6 +302,12 @@ def verify_urls_parallel(urls, cookies: dict | None = None, referer: str | None 
             reasons[u] = reason
             if ok:
                 alive.append(u)
+
+    if not alive and BROWSER_PROBE_403 and page_obj is not None:
+        for u in sorted(unique):
+            if reasons.get(u) == "http_403" and probe_m3u8_in_page(page_obj, u):
+                alive.append(u)
+                reasons[u] = "ok_browser_fetch"
 
     if not alive:
         sample = ", ".join(reasons[u] for u in sorted(unique)[:4])
@@ -324,10 +346,6 @@ def build_stream_urls(subdomain, domains, stream_path):
         urls.append(f"https://{subdomain}.shadow-ran.online/{path}")
     return urls
 
-
-# ---------------------------------------------------------------------------
-# Layer 1 – Parse category HTML + Playwright fallback
-# ---------------------------------------------------------------------------
 
 def parse_category_html(html_text, page_url, cat_path, cat_label):
     cat_slug = cat_path.strip("/").lower()
@@ -415,10 +433,6 @@ def scrape_categories_playwright(page_obj, missing_categories):
     return results
 
 
-# ---------------------------------------------------------------------------
-# Layer 2A – Static extraction (opt-in via USE_REQUESTS=1)
-# ---------------------------------------------------------------------------
-
 def extract_streams_static(page_url):
     r = fetch(page_url)
     if not r:
@@ -448,10 +462,6 @@ def extract_streams_static(page_url):
 
     return list(candidates)
 
-
-# ---------------------------------------------------------------------------
-# Layer 2B/2C – Playwright network & JS interception
-# ---------------------------------------------------------------------------
 
 def extract_streams_playwright(page_obj, page_url):
     captured_m3u8 = set()
@@ -547,10 +557,6 @@ def extract_streams_playwright(page_obj, page_url):
     return list(captured_m3u8) + synthetic
 
 
-# ---------------------------------------------------------------------------
-# Main
-# ---------------------------------------------------------------------------
-
 def main():
     all_events = []
     missing_categories = []
@@ -599,11 +605,7 @@ def main():
                 log.warning(f"0 events fetched; keeping existing {OUTPUT_M3U}")
                 return
 
-        pw_cookies = {
-            c["name"]: c["value"]
-            for c in context.cookies()
-            if c.get("name") and c.get("value")
-        }
+        pw_cookies = {}
 
         for event in all_events:
             url = event["stream_url"]
@@ -615,13 +617,12 @@ def main():
             raw = set(extract_streams_static(url)) if USE_REQUESTS else set()
             raw.update(extract_streams_playwright(page, url))
 
-            # Refresh cookies after visiting the event page
             for c in context.cookies():
                 if c.get("name") and c.get("value"):
                     pw_cookies[c["name"]] = c["value"]
 
             if event["is_live"]:
-                verified = verify_urls_parallel(raw, cookies=pw_cookies, referer=url)
+                verified = verify_urls_parallel(raw, cookies=pw_cookies, referer=url, page_obj=page)
                 log.info(f"    Live verified: {len(verified)}/{len(raw)}")
             else:
                 verified = sorted(raw)
@@ -631,7 +632,6 @@ def main():
 
         browser.close()
 
-    # Keep all upcoming events; for live events, keep ONLY verified working streams
     final_events = [ev for ev in all_events if not (ev["is_live"] and not ev["streams"])]
 
     playlist_lines = [f'#EXTM3U x-tvg-url="{EPG_URL}"']
