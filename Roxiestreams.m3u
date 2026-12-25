@@ -19,6 +19,10 @@ https://admin2.formaturamaxi.com.br/foot.m3u8
 https://admin2.formaturamaxi.com.br/main.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 26, 2026, 3:00 PM - Fulham vs Brighton (Mirror 1)
 https://admin2.formaturamaxi.com.br/sky8.m3u8
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 26, 2026, 3:00 PM - Fulham vs Brighton (Mirror 2)
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/dx5hfbpk7u/out/v1/c14185a397544650b9761d43ad2e8e91/cenc.mpd
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 26, 2026, 3:00 PM - Fulham vs Brighton (Mirror 3)
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vdvoy68xd0/out/v1/e20553bb54a2432380925bb88b27b466/cenc.mpd
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 26, 2026, 3:00 PM - Ipswich vs Brentford
 https://admin2.formaturamaxi.com.br/one.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 26, 2026, 3:00 PM - Blackburn Rovers vs Birmingham City
@@ -31,14 +35,34 @@ https://admin2.formaturamaxi.com.br/now.m3u8
 https://admin2.formaturamaxi.com.br/dazn.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 26, 2026, 3:00 PM - Wolves vs Swansea City
 https://admin.formaturamaxi.com.br/beines.m3u8
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 26, 2026, 3:00 PM - Wolves vs Swansea City (Mirror 1)
+https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/clients/dash/enc/e3ozww2yny/out/v1/3a16d07c2cc0444bb8ea10d0483d1ced/cenc.mpd?
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 26, 2026, 3:00 PM - Wolves vs Swansea City (Mirror 2)
+https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/e3ozww2yny/out/v1/3a16d07c2cc0444bb8ea10d0483d1ced/cenc.mpd?
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 26, 2026, 3:00 PM - Wolves vs Swansea City (Mirror 3)
+https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/e3ozww2yny/out/v1/3a16d07c2cc0444bb8ea10d0483d1ced/cenc.mpd?aws_sessionId=61680024-9246-43b6-8499-8369b0070330
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 26, 2026, 3:00 PM - Wolves vs Swansea City (Mirror 4)
+https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/xuvcbrlxmb/out/v1/27aac1f9df984d65a9d4b95d234f4468/cenc.mpd
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 26, 2026, 3:00 PM - Wolves vs Swansea City (Mirror 5)
+https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/xuvcbrlxmb/out/v1/27aac1f9df984d65a9d4b95d234f4468/cenc.mpd?aws_sessionId=9cc7d647-12ea-46fa-8e5f-e801e6c74cc8
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="true",[LIVE] Dec 26, 2026, 5:30 PM - Hull vs Liverpool
+https://a166aivottlinear-a.akamaihd.net/OTTB/lhr-nitro/live/clients/dash/enc/rbem8rorcw/out/v1/5318821e2c3c44c2a439681b9aa86e9b/cenc.mpd
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="true",[LIVE] Dec 26, 2026, 5:30 PM - Hull vs Liverpool (Mirror 1)
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/5qz8wmdome/out/v1/b9323e853dce427eac214b77bd48a204/cenc.mpd
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="true",[LIVE] Dec 26, 2026, 5:30 PM - Hull vs Liverpool (Mirror 2)
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/rbem8rorcw/out/v1/5318821e2c3c44c2a439681b9aa86e9b/cenc.mpd
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="true",[LIVE] Dec 26, 2026, 5:30 PM - Hull vs Liverpool (Mirror 3)
+https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/5qz8wmdome/out/v1/b9323e853dce427eac214b77bd48a204/cenc.mpd
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="true",[LIVE] Dec 26, 2026, 5:30 PM - Hull vs Liverpool (Mirror 4)
+https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/rbem8rorcw/out/v1/5318821e2c3c44c2a439681b9aa86e9b/cenc.mpd
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 26, 2026, 8:00 PM - Newcastle vs Manchester City
 https://admin2.formaturamaxi.com.br/dep.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 26, 2026, 8:00 PM - Newcastle vs Manchester City (Mirror 1)
 https://admin2.formaturamaxi.com.br/farewellmatch.m3u8
-#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Dec 26, 2026, 1:00 AM - Oklahoma City Thunder vs Minnesota Timberwolves
-https://roxiestreams.su/nba-streams-1
-#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Dec 26, 2026, 3:30 AM - Denver Nuggets vs Golden State Warriors
-https://roxiestreams.su/nba-streams-1
+#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="true",[LIVE] Dec 25, 2026, 5:00 PM - San Antonio Spurs vs New York Knicks
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/ihys8nw4wv/out/v1/fde190f369484bc6b6117cc16cd82a9f/cenc.mpd
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="true",[LIVE] Dec 25, 2026, 6:00 PM - Green Bay Packers vs Chicago Bears
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/72sjo8hygl/out/v1/3079be34d72a4985852d299a02406a0c/cenc.mpd
 #EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 26, 2026, 1:15 AM - Los Angeles Rams vs Seattle Seahawks
 https://admin2.formaturamaxi.com.br/abbiecadabri.m3u8
 #EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 26, 2026, 1:15 AM - Los Angeles Rams vs Seattle Seahawks (Mirror 1)
