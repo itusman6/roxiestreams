@@ -78,7 +78,10 @@ M3U8_REGEX = re.compile(
     re.IGNORECASE,
 )
 DOMAINS_TXT_REGEX = re.compile(r'fetch\(\s*[\'"]([^\'"]*domains[^\'"]*\.txt)[\'"]', re.IGNORECASE)
-STREAM_PATH_REGEX = re.compile(r"getRandomStream\(\s*['\"]([^'\"]+)['\"]\s*(?:,\s*['\"]([^'\"]*)['\"])?\s*\)", re.IGNORECASE)
+STREAM_PATH_REGEX = re.compile(
+    r"getRandomStream\(\s*['\"]([^'\"]+)['\"]\s*(?:,\s*['\"]([^'\"]*)['\"])?\s*\)",
+    re.IGNORECASE,
+)
 SUBDOMAIN_REGEX = re.compile(r"(?:var|let|const)\s+subdomain\s*=\s*['\"]([^'\"]+)['\"]", re.IGNORECASE)
 
 logging.basicConfig(
@@ -90,9 +93,10 @@ log = logging.getLogger(__name__)
 SESSION = requests.Session()
 SESSION.headers.update({
     "User-Agent": UA,
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
     "Accept-Language": "en-US,en;q=0.9",
 })
+WARMED_ORIGINS = set()
 
 
 # ---------------------------------------------------------------------------
@@ -154,17 +158,41 @@ def get_sport_epg(href_slug, default_epg):
     return default_epg
 
 
-def fetch(url, timeout=15, referer=None):
+def warm_origin(origin: str):
+    if origin in WARMED_ORIGINS:
+        return
+    WARMED_ORIGINS.add(origin)
     try:
-        parsed = urlparse(url)
-        origin = f"{parsed.scheme}://{parsed.netloc}" if parsed.scheme and parsed.netloc else BASE_URL
-        headers = {
-            "User-Agent": UA,
-            "Referer": referer or f"{origin}/",
-            "Origin": origin,
-            "Cache-Control": "no-cache",
-        }
+        SESSION.get(
+            origin + "/",
+            timeout=12,
+            headers={
+                "User-Agent": UA,
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                "Upgrade-Insecure-Requests": "1",
+            },
+            allow_redirects=True,
+        )
+    except Exception:
+        pass
+
+
+def fetch(url, timeout=15, referer=None):
+    parsed = urlparse(url)
+    origin = f"{parsed.scheme}://{parsed.netloc}" if parsed.scheme and parsed.netloc else BASE_URL
+    headers = {
+        "User-Agent": UA,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+        "Referer": referer or f"{origin}/",
+        "Origin": origin,
+        "Cache-Control": "no-cache",
+        "Upgrade-Insecure-Requests": "1",
+    }
+    try:
         r = SESSION.get(url, timeout=timeout, headers=headers, allow_redirects=True)
+        if r.status_code in (401, 403):
+            warm_origin(origin)
+            r = SESSION.get(url, timeout=timeout, headers=headers, allow_redirects=True)
         r.raise_for_status()
         return r
     except Exception as e:
@@ -271,69 +299,93 @@ def build_stream_urls(subdomain, domains, stream_path):
 
 
 # ---------------------------------------------------------------------------
-# Layer 1 – Scrape category pages (with mirror fallback)
+# Layer 1 – Parse category HTML + Playwright fallback when requests gets 401/403
 # ---------------------------------------------------------------------------
 
-def scrape_category_page(cat_path, cat_label):
+def parse_category_html(html_text, page_url, cat_path, cat_label):
     cat_slug = cat_path.strip("/").lower()
     epg_id, group = get_cat_info(cat_slug)
-    events = []
+    soup = BeautifulSoup(html_text, "html.parser")
+    table = soup.find("table", id="eventsTable") or soup.select_one("table.schedule-table")
+    if table is None:
+        return []
 
+    tbody = table.find("tbody")
+    rows = tbody.find_all("tr") if tbody else table.find_all("tr")[1:]
+
+    events = []
+    seen = set()
+    for row in rows:
+        cells = row.find_all("td")
+        if not cells:
+            continue
+        a_tag = cells[0].find("a")
+        if not a_tag:
+            continue
+        title = a_tag.get_text(" ", strip=True)
+        href = (a_tag.get("href") or "").strip()
+        if not href or not title or href == "#" or href.lower().startswith("javascript:"):
+            continue
+
+        stream_url = urljoin(page_url, href)
+        start_time = cells[1].get_text(" ", strip=True) if len(cells) > 1 else "N/A"
+        live_flag = is_live_row(row)
+        key = (title.lower(), start_time.lower())
+        if key in seen:
+            continue
+        seen.add(key)
+
+        events.append({
+            "category": cat_label,
+            "cat_slug": cat_slug,
+            "title": title,
+            "href": href,
+            "stream_url": stream_url,
+            "start_time": start_time,
+            "is_live": live_flag,
+            "epg_id": get_sport_epg(href, epg_id),
+            "group": group,
+            "streams": [],
+        })
+    return events
+
+
+def scrape_category_requests(cat_path, cat_label):
     for base in candidate_bases():
         cat_url = urljoin(base + "/", cat_path.lstrip("/"))
         log.info(f"── Category: {cat_label}  →  {cat_url}")
         resp = fetch(cat_url, referer=base + "/")
         if resp is None:
             continue
-
-        soup = BeautifulSoup(resp.text, "html.parser")
-        table = soup.find("table", id="eventsTable") or soup.select_one("table.schedule-table")
-        if table is None:
-            log.warning(f"  No events table on {cat_url}")
-            continue
-
-        tbody = table.find("tbody")
-        rows = tbody.find_all("tr") if tbody else table.find_all("tr")[1:]
-
-        seen = set()
-        for row in rows:
-            cells = row.find_all("td")
-            if not cells:
-                continue
-            a_tag = cells[0].find("a")
-            if not a_tag:
-                continue
-            title = a_tag.get_text(" ", strip=True)
-            href = (a_tag.get("href") or "").strip()
-            if not href or not title or href == "#" or href.lower().startswith("javascript:"):
-                continue
-
-            stream_url = urljoin(resp.url or cat_url, href)
-            start_time = cells[1].get_text(" ", strip=True) if len(cells) > 1 else "N/A"
-            live_flag = is_live_row(row)
-            key = (title.lower(), start_time.lower())
-            if key in seen:
-                continue
-            seen.add(key)
-
-            events.append({
-                "category": cat_label,
-                "cat_slug": cat_slug,
-                "title": title,
-                "href": href,
-                "stream_url": stream_url,
-                "start_time": start_time,
-                "is_live": live_flag,
-                "epg_id": get_sport_epg(href, epg_id),
-                "group": group,
-                "streams": [],
-            })
-
+        events = parse_category_html(resp.text, resp.url or cat_url, cat_path, cat_label)
         if events:
-            log.info(f"  Found {len(events)} event(s)")
+            log.info(f"  Found {len(events)} event(s) [requests]")
             return events
+    return []
 
-    return events
+
+def scrape_categories_playwright(page_obj, missing_categories):
+    results = {}
+    for cat_path, cat_label in missing_categories:
+        events = []
+        for base in candidate_bases():
+            cat_url = urljoin(base + "/", cat_path.lstrip("/"))
+            log.info(f"── Category (PW): {cat_label}  →  {cat_url}")
+            try:
+                resp = page_obj.goto(cat_url, wait_until="domcontentloaded", timeout=25000)
+                page_obj.wait_for_timeout(1500)
+                status = resp.status if resp else 0
+                if status not in (200, 304):
+                    log.warning(f"  PW status {status} on {cat_url}")
+                    continue
+                events = parse_category_html(page_obj.content(), page_obj.url or cat_url, cat_path, cat_label)
+                if events:
+                    log.info(f"  Found {len(events)} event(s) [playwright]")
+                    break
+            except Exception as e:
+                log.warning(f"  PW fetch failed [{cat_url}]: {e}")
+        results[cat_path] = events
+    return results
 
 
 # ---------------------------------------------------------------------------
@@ -474,16 +526,21 @@ def extract_streams_playwright(page_obj, page_url):
 
 def main():
     all_events = []
+    missing_categories = []
+
     for cat_path, cat_label in CATEGORIES:
-        all_events.extend(scrape_category_page(cat_path, cat_label))
+        evs = scrape_category_requests(cat_path, cat_label)
+        if evs:
+            all_events.extend(evs)
+        else:
+            missing_categories.append((cat_path, cat_label))
 
-    log.info(f"\nTotal events: {len(all_events)}")
-
-    stream_cache = {}
     block_re = re.compile(
         r"(doubleclick\.net|googlesyndication|google-analytics|googletagmanager|facebook\.net|adservice|amazon-adsystem|outbrain|taboola|\.(?:png|jpe?g|gif|svg|webp|woff2?|ttf))",
         re.IGNORECASE,
     )
+
+    stream_cache = {}
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch(
@@ -495,8 +552,22 @@ def main():
             viewport={"width": 1280, "height": 720},
             ignore_https_errors=True,
         )
+        context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
         context.route("**/*", lambda route: route.abort() if block_re.search(route.request.url) else route.continue_())
         page = context.new_page()
+
+        if missing_categories:
+            pw_cats = scrape_categories_playwright(page, missing_categories)
+            for cat_path, _cat_label in missing_categories:
+                all_events.extend(pw_cats.get(cat_path, []))
+
+        log.info(f"\nTotal events: {len(all_events)}")
+
+        if not all_events:
+            browser.close()
+            if os.path.exists(OUTPUT_M3U) and os.path.getsize(OUTPUT_M3U) > 32:
+                log.warning(f"0 events fetched (likely auth/WAF 401); keeping existing {OUTPUT_M3U}")
+                return
 
         for event in all_events:
             url = event["stream_url"]
@@ -512,7 +583,6 @@ def main():
                 verified = verify_urls_parallel(raw)
                 log.info(f"    Live verified: {len(verified)}/{len(raw)}")
             else:
-                # Keep upcoming events even before their stream goes live
                 verified = sorted(raw)
 
             stream_cache[url] = verified
@@ -520,12 +590,7 @@ def main():
 
         browser.close()
 
-    # Keep all upcoming events; for live events, keep ONLY verified working streams
-    final_events = []
-    for ev in all_events:
-        if ev["is_live"] and not ev["streams"]:
-            continue
-        final_events.append(ev)
+    final_events = [ev for ev in all_events if not (ev["is_live"] and not ev["streams"])]
 
     playlist_lines = [f'#EXTM3U x-tvg-url="{EPG_URL}"']
     seen_streams = set()
@@ -534,7 +599,6 @@ def main():
     for event in final_events:
         tag = "[LIVE]" if event["is_live"] else "[UPCOMING]"
         if not event["streams"]:
-            # Upcoming event with no published m3u8 yet
             safe_title = f"{tag} {event['start_time']} - {event['title']}"
             playlist_lines.append(
                 f'#EXTINF:-1 tvg-id="{event["epg_id"]}" '
