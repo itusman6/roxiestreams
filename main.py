@@ -39,7 +39,6 @@ OUTPUT_M3U = os.getenv("OUTPUT_M3U", "Roxiestreams.m3u")
 OUTPUT_JSON = os.getenv("OUTPUT_JSON", "Roxiestreams_schedule.json")
 VERIFY_WORKERS = 16
 USE_REQUESTS = os.getenv("USE_REQUESTS", "0") == "1"
-BROWSER_PROBE_403 = os.getenv("BROWSER_PROBE_403", "1") == "1"
 
 CATEGORIES = [
     ("/soccer", "Soccer"),
@@ -75,8 +74,8 @@ SPORT_EPG = {
 DEFAULT_GROUP = "General Sports"
 DEFAULT_EPG = "Sports.Rox.us"
 
-M3U8_REGEX = re.compile(
-    r'(https?://[^\s"\'<>`\\,\[\]{}|^]+\.m3u8(?:\?[^\s"\'<>`\\,\[\]{}|^]*)?)',
+MANIFEST_REGEX = re.compile(
+    r'(https?://[^\s"\'<>`\\,\[\]{}|^]+\.(?:m3u8|mpd)(?:\?[^\s"\'<>`\\,\[\]{}|^]*)?)',
     re.IGNORECASE,
 )
 DOMAINS_TXT_REGEX = re.compile(r'fetch\(\s*[\'"]([^\'"]*domains[^\'"]*\.txt)[\'"]', re.IGNORECASE)
@@ -143,6 +142,25 @@ def decode_embedded(text: str) -> str:
     return "\n".join(chunks)
 
 
+def normalize_hex_key(raw: str) -> str:
+    cleaned = re.sub(r"[^0-9a-fA-F]", "", str(raw or ""))
+    return cleaned.lower() if len(cleaned) == 32 else ""
+
+
+def extract_clearkeys(text: str) -> dict[str, str]:
+    keys = {}
+    for block in re.findall(r"clearkeys?\s*:\s*\{([^}]*)\}", text, re.IGNORECASE | re.DOTALL):
+        for raw_kid, raw_key in re.findall(
+            r'["\']?([0-9a-fA-F-]{32,36})["\']?\s*:\s*["\']([0-9a-fA-F-]{32,36})["\']',
+            block,
+        ):
+            kid = normalize_hex_key(raw_kid)
+            key = normalize_hex_key(raw_key)
+            if kid and key:
+                keys[kid] = key
+    return keys
+
+
 def get_cat_info(cat_slug):
     info = TV_INFO.get(cat_slug)
     return (info[0], info[1]) if info else (DEFAULT_EPG, DEFAULT_GROUP)
@@ -198,13 +216,15 @@ def fetch(url, timeout=15, referer=None):
         return None
 
 
-def looks_like_valid_m3u8(text: str) -> bool:
+def looks_like_valid_manifest(text: str, url: str) -> bool:
     t = (text or "").lstrip()
     if not t:
         return False
     low = t.lower()
     if "<html" in low or "<!doctype html" in low or "403 forbidden" in low or "404 not found" in low:
         return False
+    if ".mpd" in low or "<mpd" in low:
+        return "<MPD" in t or "urn:mpeg:dash:schema:mpd" in t
     if not t.startswith("#EXTM3U"):
         return False
     return (
@@ -214,7 +234,7 @@ def looks_like_valid_m3u8(text: str) -> bool:
     )
 
 
-def probe_m3u8(url: str, cookies: dict | None = None, referer: str | None = None) -> tuple[bool, str]:
+def probe_manifest(url: str, cookies: dict | None = None, referer: str | None = None) -> tuple[bool, str]:
     header_variants = [stream_headers_for(url, referer=referer)]
     fallback_headers = stream_headers_for(url, referer=None)
     if fallback_headers != header_variants[0]:
@@ -240,9 +260,9 @@ def probe_m3u8(url: str, cookies: dict | None = None, referer: str | None = None
             chunk = next(r.iter_content(chunk_size=8192), b"")
             r.close()
             text = chunk.decode("utf-8", errors="ignore")
-            if looks_like_valid_m3u8(text):
+            if looks_like_valid_manifest(text, url):
                 return True, f"ok_{code}"
-            last_reason = "invalid_m3u8"
+            last_reason = "invalid_manifest"
         except requests.Timeout:
             last_reason = "timeout"
         except Exception as exc:
@@ -251,32 +271,13 @@ def probe_m3u8(url: str, cookies: dict | None = None, referer: str | None = None
     return False, last_reason
 
 
-def probe_m3u8_in_page(page_obj, url: str) -> bool:
-    try:
-        res = page_obj.evaluate(
-            """async (targetUrl) => {
-                try {
-                    const r = await fetch(targetUrl, { cache: 'no-store', credentials: 'include' });
-                    if (r.status !== 200 && r.status !== 206) return '';
-                    const txt = await r.text();
-                    return txt.slice(0, 8192);
-                } catch (e) {
-                    return '';
-                }
-            }""",
-            url,
-        )
-        return looks_like_valid_m3u8(res or "")
-    except Exception:
-        return False
-
-
 def verify_urls_parallel(
     urls,
+    browser_ok_urls: set[str] | None = None,
     cookies: dict | None = None,
     referer: str | None = None,
-    page_obj=None,
 ) -> list[str]:
+    browser_ok_urls = browser_ok_urls or set()
     unique = []
     seen = set()
     for u in urls:
@@ -289,10 +290,10 @@ def verify_urls_parallel(
     if not unique:
         return []
 
-    alive = []
+    alive = set()
     reasons = {}
     with ThreadPoolExecutor(max_workers=min(VERIFY_WORKERS, len(unique))) as pool:
-        futs = {pool.submit(probe_m3u8, u, cookies, referer): u for u in unique}
+        futs = {pool.submit(probe_manifest, u, cookies, referer): u for u in unique}
         for fut in as_completed(futs):
             u = futs[fut]
             try:
@@ -301,20 +302,19 @@ def verify_urls_parallel(
                 ok, reason = False, f"fut_err:{type(exc).__name__}"
             reasons[u] = reason
             if ok:
-                alive.append(u)
+                alive.add(u)
 
-    if not alive and BROWSER_PROBE_403 and page_obj is not None:
-        for u in sorted(unique):
-            if reasons.get(u) == "http_403" and probe_m3u8_in_page(page_obj, u):
-                alive.append(u)
-                reasons[u] = "ok_browser_fetch"
+    # Keep URLs that Chromium itself already received as 200/206 with a valid manifest
+    for u in unique:
+        if u in browser_ok_urls:
+            alive.add(u)
+            reasons[u] = "ok_browser"
 
     if not alive:
         sample = ", ".join(reasons[u] for u in sorted(unique)[:4])
         log.info(f"    Probe reasons: {sample}")
 
-    alive.sort()
-    return alive
+    return sorted(alive)
 
 
 def is_live_row(row_soup):
@@ -326,17 +326,14 @@ def is_live_row(row_soup):
 
 
 def fetch_domains(domains_txt_url, page_url):
-    log.info(f"      Fetching domains list: {domains_txt_url}")
     r = fetch(domains_txt_url, referer=page_url)
     if not r:
         return []
-    domains = [
+    return [
         d.strip()
         for d in r.text.splitlines()
         if d.strip() and "." in d and " " not in d and "<" not in d
     ]
-    log.info(f"      Got {len(domains)} domain(s)")
-    return domains
 
 
 def build_stream_urls(subdomain, domains, stream_path):
@@ -443,7 +440,7 @@ def extract_streams_static(page_url):
         "\n".join(s.get_text() for s in soup.find_all("script") if s.get_text())
     )
 
-    candidates = set(M3U8_REGEX.findall(scripts_text))
+    candidates = set(MANIFEST_REGEX.findall(scripts_text))
 
     domains_txt_match = DOMAINS_TXT_REGEX.search(scripts_text)
     subdomain_match = SUBDOMAIN_REGEX.search(scripts_text)
@@ -463,34 +460,69 @@ def extract_streams_static(page_url):
     return list(candidates)
 
 
+def click_stream_switchers(page_obj):
+    selectors = [
+        "button:has-text('Stream')",
+        "[onclick*='playIframePlayer']",
+        "[onclick*='switchStream']",
+        "[data-stream]",
+        ".stream-btn",
+    ]
+    clicked = 0
+    for sel in selectors:
+        try:
+            loc = page_obj.locator(sel)
+            count = min(loc.count(), 6)
+            for i in range(count):
+                try:
+                    loc.nth(i).click(timeout=1200)
+                    page_obj.wait_for_timeout(1200)
+                    clicked += 1
+                except Exception:
+                    continue
+        except Exception:
+            continue
+    return clicked
+
+
 def extract_streams_playwright(page_obj, page_url):
-    captured_m3u8 = set()
+    captured_urls = set()
+    browser_ok_urls = set()
     captured_domains = []
     captured_meta = {"subdomain": None, "stream_paths": []}
 
     def on_request(request):
-        if ".m3u8" in request.url.lower():
-            captured_m3u8.update(M3U8_REGEX.findall(request.url))
+        u = request.url
+        if ".m3u8" in u.lower() or ".mpd" in u.lower():
+            captured_urls.update(MANIFEST_REGEX.findall(u))
 
     def on_response(response):
-        url = response.url
-        if re.search(r"domains[^/]*\.txt", url, re.I):
+        u = response.url
+        low_u = u.lower()
+        if re.search(r"domains[^/]*\.txt", u, re.I):
             try:
-                lines = [l.strip() for l in response.text().splitlines() if l.strip()]
-                for d in lines:
-                    if d not in captured_domains:
+                for line in response.text().splitlines():
+                    d = line.strip()
+                    if d and d not in captured_domains:
                         captured_domains.append(d)
             except Exception:
                 pass
 
-        if ".m3u8" in url.lower():
-            captured_m3u8.update(M3U8_REGEX.findall(url))
+        if ".m3u8" in low_u or ".mpd" in low_u:
+            captured_urls.update(MANIFEST_REGEX.findall(u))
+            if response.status in (200, 206):
+                try:
+                    body = response.text()
+                    if looks_like_valid_manifest(body, u):
+                        browser_ok_urls.add(u)
+                except Exception:
+                    pass
 
         ctype = (response.headers.get("content-type") or "").lower()
-        if any(ct in ctype for ct in ("text/html", "javascript", "json", "mpegurl")):
+        if any(ct in ctype for ct in ("text/html", "javascript", "json", "mpegurl", "dash+xml")):
             try:
                 body = decode_embedded(response.text())
-                captured_m3u8.update(M3U8_REGEX.findall(body))
+                captured_urls.update(MANIFEST_REGEX.findall(body))
                 sd = SUBDOMAIN_REGEX.search(body)
                 if sd and not captured_meta["subdomain"]:
                     captured_meta["subdomain"] = sd.group(1)
@@ -513,14 +545,17 @@ def extract_streams_playwright(page_obj, page_url):
         log.warning(f"    Nav error: {e}")
 
     try:
-        page_obj.wait_for_load_state("networkidle", timeout=12000)
+        page_obj.wait_for_load_state("networkidle", timeout=10000)
     except PWTimeout:
         pass
-    time.sleep(3)
+    time.sleep(2)
+
+    # Click Stream 1 / Stream 2 / Stream 3 switchers so each player loads
+    click_stream_switchers(page_obj)
 
     try:
         page_source = decode_embedded(page_obj.content())
-        captured_m3u8.update(M3U8_REGEX.findall(page_source))
+        captured_urls.update(MANIFEST_REGEX.findall(page_source))
         sd = SUBDOMAIN_REGEX.search(page_source)
         if sd and not captured_meta["subdomain"]:
             captured_meta["subdomain"] = sd.group(1)
@@ -535,7 +570,7 @@ def extract_streams_playwright(page_obj, page_url):
         for frame in frames:
             try:
                 f_html = decode_embedded(frame.content())
-                captured_m3u8.update(M3U8_REGEX.findall(f_html))
+                captured_urls.update(MANIFEST_REGEX.findall(f_html))
             except Exception:
                 pass
             scan_frames(frame.child_frames)
@@ -554,7 +589,7 @@ def extract_streams_playwright(page_obj, page_url):
             sub_use = sub_arg or captured_meta["subdomain"] or "admin"
             synthetic.extend(build_stream_urls(sub_use, captured_domains, sp))
 
-    return list(captured_m3u8) + synthetic
+    return list(captured_urls | set(synthetic)), browser_ok_urls
 
 
 def main():
@@ -615,14 +650,15 @@ def main():
 
             log.info(f"\n  ▶ {event['title']} ({'LIVE' if event['is_live'] else 'UPCOMING'})")
             raw = set(extract_streams_static(url)) if USE_REQUESTS else set()
-            raw.update(extract_streams_playwright(page, url))
+            pw_urls, pw_ok = extract_streams_playwright(page, url)
+            raw.update(pw_urls)
 
             for c in context.cookies():
                 if c.get("name") and c.get("value"):
                     pw_cookies[c["name"]] = c["value"]
 
             if event["is_live"]:
-                verified = verify_urls_parallel(raw, cookies=pw_cookies, referer=url, page_obj=page)
+                verified = verify_urls_parallel(raw, browser_ok_urls=pw_ok, cookies=pw_cookies, referer=url)
                 log.info(f"    Live verified: {len(verified)}/{len(raw)}")
             else:
                 verified = sorted(raw)
