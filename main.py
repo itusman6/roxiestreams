@@ -114,12 +114,12 @@ def candidate_bases() -> list[str]:
     return out
 
 
-def stream_headers_for(url: str) -> dict[str, str]:
+def stream_headers_for(url: str, referer: str | None = None) -> dict[str, str]:
     parsed = urlparse(url)
     origin = f"{parsed.scheme}://{parsed.netloc}" if parsed.scheme and parsed.netloc else BASE_URL
     return {
         "User-Agent": UA,
-        "Referer": f"{origin}/",
+        "Referer": referer or f"{origin}/",
         "Origin": origin,
     }
 
@@ -201,47 +201,66 @@ def fetch(url, timeout=15, referer=None):
         return None
 
 
-def is_working_m3u8(url: str) -> bool:
+def probe_m3u8(url: str, cookies: dict | None = None, referer: str | None = None) -> tuple[bool, str]:
     """
     Strictly keep ONLY streams that return HTTP 200/206 with a valid #EXTM3U
     HLS manifest containing media/variant entries and no HTML error page.
     """
-    try:
-        r = requests.get(
-            url,
-            headers=stream_headers_for(url),
-            timeout=8,
-            allow_redirects=True,
-            stream=True,
-        )
-        code = r.status_code
-        if code not in (200, 206):
+    header_variants = [stream_headers_for(url, referer=referer)]
+    fallback_headers = stream_headers_for(url, referer=None)
+    if fallback_headers != header_variants[0]:
+        header_variants.append(fallback_headers)
+
+    last_reason = "err"
+    for headers in header_variants:
+        try:
+            r = requests.get(
+                url,
+                headers=headers,
+                cookies=cookies or {},
+                timeout=8,
+                allow_redirects=True,
+                stream=True,
+            )
+            code = r.status_code
+            if code not in (200, 206):
+                r.close()
+                last_reason = f"http_{code}"
+                continue
+
+            chunk = next(r.iter_content(chunk_size=8192), b"")
             r.close()
-            return False
+            text = chunk.decode("utf-8", errors="ignore").lstrip()
+            if not text:
+                last_reason = "empty_body"
+                continue
 
-        chunk = next(r.iter_content(chunk_size=8192), b"")
-        r.close()
-        text = chunk.decode("utf-8", errors="ignore").lstrip()
-        if not text:
-            return False
+            low = text.lower()
+            if "<html" in low or "<!doctype html" in low or "403 forbidden" in low or "404 not found" in low:
+                last_reason = "html_error"
+                continue
 
-        low = text.lower()
-        if "<html" in low or "<!doctype html" in low or "403 forbidden" in low or "404 not found" in low:
-            return False
+            if not text.startswith("#EXTM3U"):
+                last_reason = "not_m3u8"
+                continue
 
-        if not text.startswith("#EXTM3U"):
-            return False
+            if (
+                "#EXT-X-STREAM-INF" in text
+                or "#EXTINF" in text
+                or "#EXT-X-TARGETDURATION" in text
+            ):
+                return True, f"ok_{code}"
 
-        return (
-            "#EXT-X-STREAM-INF" in text
-            or "#EXTINF" in text
-            or "#EXT-X-TARGETDURATION" in text
-        )
-    except Exception:
-        return False
+            last_reason = "empty_playlist"
+        except requests.Timeout:
+            last_reason = "timeout"
+        except Exception as exc:
+            last_reason = f"err:{type(exc).__name__}"
+
+    return False, last_reason
 
 
-def verify_urls_parallel(urls) -> list[str]:
+def verify_urls_parallel(urls, cookies: dict | None = None, referer: str | None = None) -> list[str]:
     unique = []
     seen = set()
     for u in urls:
@@ -255,15 +274,22 @@ def verify_urls_parallel(urls) -> list[str]:
         return []
 
     alive = []
+    reasons = {}
     with ThreadPoolExecutor(max_workers=min(VERIFY_WORKERS, len(unique))) as pool:
-        futs = {pool.submit(is_working_m3u8, u): u for u in unique}
+        futs = {pool.submit(probe_m3u8, u, cookies, referer): u for u in unique}
         for fut in as_completed(futs):
             u = futs[fut]
             try:
-                if fut.result():
-                    alive.append(u)
-            except Exception:
-                continue
+                ok, reason = fut.result()
+            except Exception as exc:
+                ok, reason = False, f"fut_err:{type(exc).__name__}"
+            reasons[u] = reason
+            if ok:
+                alive.append(u)
+
+    if not alive:
+        sample = ", ".join(reasons[u] for u in sorted(unique)[:4])
+        log.info(f"    Probe reasons: {sample}")
 
     alive.sort()
     return alive
@@ -573,6 +599,12 @@ def main():
                 log.warning(f"0 events fetched; keeping existing {OUTPUT_M3U}")
                 return
 
+        pw_cookies = {
+            c["name"]: c["value"]
+            for c in context.cookies()
+            if c.get("name") and c.get("value")
+        }
+
         for event in all_events:
             url = event["stream_url"]
             if url in stream_cache:
@@ -583,8 +615,13 @@ def main():
             raw = set(extract_streams_static(url)) if USE_REQUESTS else set()
             raw.update(extract_streams_playwright(page, url))
 
+            # Refresh cookies after visiting the event page
+            for c in context.cookies():
+                if c.get("name") and c.get("value"):
+                    pw_cookies[c["name"]] = c["value"]
+
             if event["is_live"]:
-                verified = verify_urls_parallel(raw)
+                verified = verify_urls_parallel(raw, cookies=pw_cookies, referer=url)
                 log.info(f"    Live verified: {len(verified)}/{len(raw)}")
             else:
                 verified = sorted(raw)
