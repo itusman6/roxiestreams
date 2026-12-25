@@ -38,6 +38,7 @@ EPG_URL = "https://epgshare01.online/epgshare01/epg_ripper_DUMMY_CHANNELS.xml.gz
 OUTPUT_M3U = os.getenv("OUTPUT_M3U", "Roxiestreams.m3u")
 OUTPUT_JSON = os.getenv("OUTPUT_JSON", "Roxiestreams_schedule.json")
 VERIFY_WORKERS = 16
+USE_REQUESTS = os.getenv("USE_REQUESTS", "0") == "1"
 
 CATEGORIES = [
     ("/soccer", "Soccer"),
@@ -299,7 +300,7 @@ def build_stream_urls(subdomain, domains, stream_path):
 
 
 # ---------------------------------------------------------------------------
-# Layer 1 – Parse category HTML + Playwright fallback when requests gets 401/403
+# Layer 1 – Parse category HTML + Playwright fallback
 # ---------------------------------------------------------------------------
 
 def parse_category_html(html_text, page_url, cat_path, cat_label):
@@ -389,7 +390,7 @@ def scrape_categories_playwright(page_obj, missing_categories):
 
 
 # ---------------------------------------------------------------------------
-# Layer 2A – Static extraction
+# Layer 2A – Static extraction (opt-in via USE_REQUESTS=1)
 # ---------------------------------------------------------------------------
 
 def extract_streams_static(page_url):
@@ -528,12 +529,15 @@ def main():
     all_events = []
     missing_categories = []
 
-    for cat_path, cat_label in CATEGORIES:
-        evs = scrape_category_requests(cat_path, cat_label)
-        if evs:
-            all_events.extend(evs)
-        else:
-            missing_categories.append((cat_path, cat_label))
+    if USE_REQUESTS:
+        for cat_path, cat_label in CATEGORIES:
+            evs = scrape_category_requests(cat_path, cat_label)
+            if evs:
+                all_events.extend(evs)
+            else:
+                missing_categories.append((cat_path, cat_label))
+    else:
+        missing_categories = list(CATEGORIES)
 
     block_re = re.compile(
         r"(doubleclick\.net|googlesyndication|google-analytics|googletagmanager|facebook\.net|adservice|amazon-adsystem|outbrain|taboola|\.(?:png|jpe?g|gif|svg|webp|woff2?|ttf))",
@@ -566,7 +570,7 @@ def main():
         if not all_events:
             browser.close()
             if os.path.exists(OUTPUT_M3U) and os.path.getsize(OUTPUT_M3U) > 32:
-                log.warning(f"0 events fetched (likely auth/WAF 401); keeping existing {OUTPUT_M3U}")
+                log.warning(f"0 events fetched; keeping existing {OUTPUT_M3U}")
                 return
 
         for event in all_events:
@@ -576,7 +580,7 @@ def main():
                 continue
 
             log.info(f"\n  ▶ {event['title']} ({'LIVE' if event['is_live'] else 'UPCOMING'})")
-            raw = set(extract_streams_static(url))
+            raw = set(extract_streams_static(url)) if USE_REQUESTS else set()
             raw.update(extract_streams_playwright(page, url))
 
             if event["is_live"]:
@@ -590,6 +594,7 @@ def main():
 
         browser.close()
 
+    # Keep all upcoming events; for live events, keep ONLY verified working streams
     final_events = [ev for ev in all_events if not (ev["is_live"] and not ev["streams"])]
 
     playlist_lines = [f'#EXTM3U x-tvg-url="{EPG_URL}"']
