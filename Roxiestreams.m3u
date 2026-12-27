@@ -8,52 +8,113 @@ https://admin2.formaturamaxi.com.br/cbssn.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-2
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/golazo.m3u8
-#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 27, 2026, 4:30 PM - Manchester United vs Nottingham
+https://admin2.formaturamaxi.com.br/main.m3u8
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 27, 2026, 2:00 PM - Coventry City vs Chelsea (Mirror 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-3
+#EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-2
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/sky8.m3u8
-#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 27, 2026, 4:30 PM - Manchester United vs Nottingham (Mirror 1)
+https://admin2.formaturamaxi.com.br/now.m3u8
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 27, 2026, 2:00 PM - Coventry City vs Chelsea (Mirror 2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-3
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/tnt.m3u8
-#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 27, 2026, 4:30 PM - Manchester United vs Nottingham (Mirror 2)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-3
+#EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-2
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/usa.m3u8
-#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 27, 2026, 4:30 PM - Manchester United vs Nottingham (Mirror 3)
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 27, 2026, 4:30 PM - Manchester United vs Nottingham
+https://roxiestreams.su/soccer-streams-3
+#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 27, 2026, 7:00 PM - Crystal Palace vs Arsenal
+https://roxiestreams.su/soccer-streams-4
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 27, 2026, 6:00 PM - NFL RedZone
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-3
+#EXTVLCOPT:http-referer=https://roxiestreams.su/redzone
+#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
+https://admin2.formaturamaxi.com.br/redzone.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 27, 2026, 6:00 PM - NFL RedZone (Mirror 1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/redzone
+#EXTVLCOPT:http-origin=https://temp2.formaturamaxi.com.br
+https://temp2.formaturamaxi.com.br/redzone.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 27, 2026, 6:00 PM - NFL RedZone (Mirror 2)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/redzone
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=69a5aa835a061ce64a630d1046727e40:d02feac8a999bd06bf4059bf33411749
-https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/rhf2dwosdt/out/v1/ee550d2a68d846c797e6ce4de2e8b76d/cenc.mpd
-#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 27, 2026, 7:00 PM - Crystal Palace vs Arsenal
+#KODIPROP:inputstream.adaptive.license_key=85f340146e46533b39d1415d90746352:448aafcc613ddfd448f14d9275eda19b
+https://otte.cache.aiv-cdn.net/iad-nitro/live/dash/enc/tppdoitn9n/out/v1/9828b56372fb434fafdcf88c72052d01/cenc.mpd
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 27, 2026, 6:00 PM - Tampa Bay Buccaneers vs Atlanta Falcons
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-4
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-1
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/plus.m3u8
-#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="true",[LIVE] Dec 27, 2026, 3:30 AM - Memphis Grizzlies vs Los Angeles Clippers
+https://admin2.formaturamaxi.com.br/abbiecadabri.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 27, 2026, 6:00 PM - Tampa Bay Buccaneers vs Atlanta Falcons (Mirror 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/nba-streams-8
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-1
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/nba7.m3u8
-#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="true",[LIVE] Dec 26, 2026, 9:30 PM - Cincinnati Bengals vs Indianapolis Colts
+https://admin2.formaturamaxi.com.br/nfl.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 27, 2026, 6:00 PM - Tampa Bay Buccaneers vs Atlanta Falcons (Mirror 2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-1
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=d185684e2330de5bea436daa094a5e86:014f0116154f5bf0050e03a6b0a23157
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/72sjo8hygl/out/v1/3079be34d72a4985852d299a02406a0c/cenc.mpd
-#EXTINF:-1 tvg-id="PPV.EVENTS.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Dec 29, 2026, 1:00 AM - WWE RAW
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 27, 2026, 6:00 PM - Los Angeles Chargers vs Miami Dolphins
+https://roxiestreams.su/nfl-streams-2
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 27, 2026, 6:00 PM - Arizona Cardinals vs New Orleans Saints
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/wwe-streams
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-3
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/nhl10.m3u8
-#EXTINF:-1 tvg-id="PPV.EVENTS.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Dec 29, 2026, 1:00 AM - WWE RAW (Mirror 1)
+https://admin2.formaturamaxi.com.br/nfl3.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 27, 2026, 6:00 PM - New England Patriots vs New York Jets
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-4
+#EXTVLCOPT:http-origin=https://admin.formaturamaxi.com.br
+https://admin.formaturamaxi.com.br/nfl4.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 27, 2026, 6:00 PM - New England Patriots vs New York Jets (Mirror 1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-4
+#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
+https://admin2.formaturamaxi.com.br/nfl4.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 27, 2026, 6:00 PM - Carolina Panthers vs Pittsburgh Steelers
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-5
+#EXTVLCOPT:http-origin=https://admin.formaturamaxi.com.br
+https://admin.formaturamaxi.com.br/nfl5.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 27, 2026, 6:00 PM - Carolina Panthers vs Pittsburgh Steelers (Mirror 1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-5
+#EXTVLCOPT:http-origin=https://admin.formaturamaxi.com.br
+https://admin.formaturamaxi.com.br/nfl5alt.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 27, 2026, 6:00 PM - Cleveland Browns vs Baltimore Ravens
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-6
+#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
+https://admin2.formaturamaxi.com.br/nfl6.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 27, 2026, 9:05 PM - Tennessee Titans vs Las Vegas Raiders
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-7
+#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
+https://admin2.formaturamaxi.com.br/ctv2.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 27, 2026, 9:05 PM - Tennessee Titans vs Las Vegas Raiders (Mirror 1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-7
+#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
+https://admin2.formaturamaxi.com.br/nfl7.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 27, 2026, 9:25 PM - San Francisco 49ers vs Kansas City Chiefs
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-8
+#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
+https://admin2.formaturamaxi.com.br/nfl8.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 28, 2026, 1:20 AM - Jacksonville Jaguars vs Dallas Cowboys
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-9
+#EXTVLCOPT:http-origin=https://admin.formaturamaxi.com.br
+https://admin.formaturamaxi.com.br/nfl9.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 28, 2026, 1:20 AM - Jacksonville Jaguars vs Dallas Cowboys (Mirror 1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-9
+#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
+https://admin2.formaturamaxi.com.br/nfl9.m3u8
+#EXTINF:-1 tvg-id="PPV.EVENTS.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Dec 29, 2026, 1:00 AM - WWE RAW
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/wwe-streams
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
