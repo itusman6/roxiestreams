@@ -7,6 +7,16 @@ https://admin2.formaturamaxi.com.br/nba.m3u8
 #EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Dec 29, 2026, 1:00 AM - Cleveland Cavaliers vs Boston Celtics
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nba-streams-2
+#EXTVLCOPT:http-origin=https://admin.formaturamaxi.com.br
+https://admin.formaturamaxi.com.br/celtics.m3u8
+#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Dec 29, 2026, 1:00 AM - Cleveland Cavaliers vs Boston Celtics (Mirror 1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nba-streams-2
+#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
+https://admin2.formaturamaxi.com.br/abbiecadabri.m3u8
+#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Dec 29, 2026, 1:00 AM - Cleveland Cavaliers vs Boston Celtics (Mirror 2)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nba-streams-2
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/nba2.m3u8
 #EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Dec 29, 2026, 2:00 AM - Golden State Warriors vs Phoenix Suns
@@ -15,35 +25,12 @@ https://admin2.formaturamaxi.com.br/nba2.m3u8
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/nba3.m3u8
 #EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Dec 29, 2026, 3:30 AM - Minnesota Timberwolves vs Denver Nuggets
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/nba-streams-4
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/nba4.m3u8
+https://roxiestreams.su/nba-streams-4
 #EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Dec 29, 2026, 1:15 AM - New York Giants vs Detroit Lions
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-1
-#EXTVLCOPT:http-origin=https://temp2.formaturamaxi.com.br
-https://temp2.formaturamaxi.com.br/nfl.m3u8
-#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Dec 29, 2026, 12:00 AM - Detroit Red Wings vs Buffalo Sabres
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/nhl-streams-2
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/nhl2.m3u8
-#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Dec 29, 2026, 12:00 AM - Nashville Predators vs Florida Panthers
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/nhl-streams-3
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/nhl3.m3u8
-#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Dec 29, 2026, 12:00 AM - Edmonton Oilers vs Washington Capitals
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/nhl-streams-4
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/nhl4.m3u8
-#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Dec 29, 2026, 12:00 AM - Tampa Bay Lightning vs Carolina Hurricanes
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/nhl-streams-5
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/nhl5.m3u8
+https://admin2.formaturamaxi.com.br/nflalt.m3u8
 #EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Dec 29, 2026, 1:00 AM - San Jose Sharks vs Winnipeg Jets
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nhl-streams-6
@@ -52,13 +39,8 @@ https://admin2.formaturamaxi.com.br/nhl6.m3u8
 #EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Dec 29, 2026, 2:30 AM - Los Angeles Kings vs Vancouver Canucks
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nhl-streams-7
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/nhl7.m3u8
-#EXTINF:-1 tvg-id="PPV.EVENTS.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Dec 29, 2026, 12:00 AM - WWE RAW
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/wwe-streams
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/wwe.m3u8
+#EXTVLCOPT:http-origin=https://admin.formaturamaxi.com.br
+https://admin.formaturamaxi.com.br/nhl7.m3u8
 #EXTINF:-1 tvg-id="Combat.Sports.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Dec 29, 2026, 5:00 PM - OKTAGON 100: Jotko vs. Muradov
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/ppv-streams-1
