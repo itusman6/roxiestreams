@@ -3,12 +3,7 @@
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-1
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/bein.m3u8
-#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 29, 2026, 6:00 PM Dec 29, 6:00 PM - Wrexham vs Blackburn Rovers (Mirror 1)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-1
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/beines.m3u8
+https://admin2.formaturamaxi.com.br/foot.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 29, 2026, 7:30 PM Dec 29, 7:30 PM - Hull City vs Leeds
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-2
@@ -34,20 +29,14 @@ https://roxiestreams.su/soccer-streams-4
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/oldham.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 29, 2026, 7:45 PM Dec 29, 7:45 PM - Burnley vs Lincoln City
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-6
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/gill.m3u8
+https://roxiestreams.su/soccer-streams-6
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 29, 2026, 7:45 PM Dec 29, 7:45 PM - Grimsby Town vs Oldham Athletic
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-7
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/port.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 29, 2026, 7:45 PM Dec 29, 7:45 PM - Gillingham vs Barnet
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-8
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/foot.m3u8
+https://roxiestreams.su/soccer-streams-8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 29, 2026, 7:45 PM Dec 29, 7:45 PM - Plymouth Argyle vs MK Dons
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-9
@@ -69,10 +58,7 @@ https://admin2.formaturamaxi.com.br/sky8.m3u8
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/sky3.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 29, 2026, 8:15 PM Dec 29, 8:15 PM - Southampton vs West Ham
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-12
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/now2.m3u8
+https://roxiestreams.su/soccer-streams-12
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Dec 29, 2026, 8:45 PM Dec 29, 8:45 PM - Benfica vs Sporting CP
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-13
@@ -121,10 +107,7 @@ https://admin2.formaturamaxi.com.br/nba7.m3u8
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/nba8.m3u8
 #EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Dec 30, 2026, 3:30 AM Dec 30, 3:30 AM - Houston Rockets vs Los Angeles Lakers
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/nba-streams-9
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/nba9.m3u8
+https://roxiestreams.su/nba-streams-9
 #EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Jan 1, 2027, 1:15 AM Jan 1, 1:15 AM - Baltimore Ravens vs Cincinnati Bengals
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-1
@@ -193,6 +176,11 @@ https://admin2.formaturamaxi.com.br/nhl11.m3u8
 #EXTINF:-1 tvg-id="Combat.Sports.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Dec 29, 2026, 5:00 PM Dec 29, 5:00 PM - OKTAGON 100: Jotko vs. Muradov
 https://roxiestreams.su/ppv-streams-1
 #EXTINF:-1 tvg-id="PPV.EVENTS.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Dec 30, 2026, 1:00 AM Dec 30, 1:00 AM - WWE NXT
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/wwe-streams
+#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
+https://admin2.formaturamaxi.com.br/ppv.m3u8
+#EXTINF:-1 tvg-id="PPV.EVENTS.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Dec 30, 2026, 1:00 AM Dec 30, 1:00 AM - WWE NXT (Mirror 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/wwe-streams
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
