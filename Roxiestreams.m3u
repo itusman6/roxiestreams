@@ -156,11 +156,6 @@ https://admin2.formaturamaxi.com.br/aewalt.m3u8
 #EXTVLCOPT:http-referer=https://roxiestreams.su/ppv-streams-1
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/ppv.m3u8
-#EXTINF:-1 tvg-id="Combat.Sports.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Dec 31, 2026, 4:00 AM Dec 31, 4:00 AM - Super RIZIN.5 (Mirror 1)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/ppv-streams-1
-#EXTVLCOPT:http-origin=https://admin2.shadow-ran.online
-https://admin2.shadow-ran.online/nhl5.m3u8
 #EXTINF:-1 tvg-id="Combat.Sports.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Jan 1, 2027, 1:00 AM Jan 1, 1:00 AM - TNA
 https://roxiestreams.su/ppv-streams-1
 #EXTINF:-1 tvg-id="PPV.EVENTS.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Jan 2, 2027, 1:00 AM Jan 2, 1:00 AM - WWE Smackdown
