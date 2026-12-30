@@ -10,7 +10,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/foot.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "Soccer",
@@ -24,7 +24,7 @@
       "https://admin2.formaturamaxi.com.br/now3.m3u8",
       "https://admin2.formaturamaxi.com.br/plus.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "Soccer",
@@ -38,7 +38,7 @@
       "https://admin2.formaturamaxi.com.br/main.m3u8",
       "https://admin2.formaturamaxi.com.br/sky1.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "Soccer",
@@ -51,7 +51,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/wolves.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "Soccer",
@@ -62,10 +62,9 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [
-      "https://admin2.formaturamaxi.com.br/middle.m3u8",
-      "https://admin2.formaturamaxi.com.br/wolves.m3u8"
+      "https://admin2.formaturamaxi.com.br/middle.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "Soccer",
@@ -78,7 +77,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/burnley.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "Soccer",
@@ -89,7 +88,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "Soccer",
@@ -102,12 +101,12 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/oldham.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "NBA",
-    "title": "Chicago Bulls vs Atlanta Hawks",
-    "start_time": "Dec 30, 2026, 12:00 AM Dec 30, 12:00 AM",
+    "title": "New Orleans Pelicans vs Detroit Pistons",
+    "start_time": "Dec 31, 2026, 12:00 AM Dec 31, 12:00 AM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nba-streams-1",
     "group": "Basketball",
@@ -115,12 +114,12 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "NBA",
-    "title": "Orlando Magic vs Charlotte Hornets",
-    "start_time": "Dec 30, 2026, 12:00 AM Dec 30, 12:00 AM",
+    "title": "Washington Wizards vs Toronto Raptors",
+    "start_time": "Dec 31, 2026, 12:30 AM Dec 31, 12:30 AM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nba-streams-2",
     "group": "Basketball",
@@ -128,12 +127,12 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba2.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "NBA",
-    "title": "Los Angeles Clippers vs Indiana Pacers",
-    "start_time": "Dec 30, 2026, 12:00 AM Dec 30, 12:00 AM",
+    "title": "Boston Celtics vs Chicago Bulls",
+    "start_time": "Dec 31, 2026, 1:00 AM Dec 31, 1:00 AM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nba-streams-3",
     "group": "Basketball",
@@ -141,28 +140,29 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba3.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "NBA",
-    "title": "Miami Heat vs Dallas Mavericks",
-    "start_time": "Dec 30, 2026, 1:00 AM Dec 30, 1:00 AM",
+    "title": "Philadelphia 76ers vs Phoenix Suns",
+    "start_time": "Dec 31, 2026, 2:00 AM Dec 31, 2:00 AM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nba-streams-4",
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
     "streams": [
       "https://admin.formaturamaxi.com.br/nba4.m3u8",
+      "https://admin2.formaturamaxi.com.br/nba3.m3u8",
       "https://admin2.formaturamaxi.com.br/nba4.m3u8",
       "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/dx5hfbpk7u/out/v1/c14185a397544650b9761d43ad2e8e91/cenc.mpd",
       "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vdvoy68xd0/out/v1/e20553bb54a2432380925bb88b27b466/cenc.mpd"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "NBA",
-    "title": "San Antonio Spurs vs Memphis Grizzlies",
-    "start_time": "Dec 30, 2026, 1:00 AM Dec 30, 1:00 AM",
+    "title": "New York Knicks vs Utah Jazz",
+    "start_time": "Dec 31, 2026, 2:00 AM Dec 31, 2:00 AM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nba-streams-5",
     "group": "Basketball",
@@ -170,12 +170,12 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba5.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "NBA",
-    "title": "Milwaukee Bucks vs Oklahoma City Thunder",
-    "start_time": "Dec 30, 2026, 1:00 AM Dec 30, 1:00 AM",
+    "title": "Houston Rockets vs Golden State Warriors",
+    "start_time": "Dec 31, 2026, 3:00 AM Dec 31, 3:00 AM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nba-streams-6",
     "group": "Basketball",
@@ -183,49 +183,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba6.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
-  },
-  {
-    "category": "NBA",
-    "title": "Brooklyn Nets vs Portland Trail Blazers",
-    "start_time": "Dec 30, 2026, 3:00 AM Dec 30, 3:00 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nba-streams-7",
-    "group": "Basketball",
-    "epg_id": "NBA.Basketball.Dummy.us",
-    "streams": [
-      "https://admin2.formaturamaxi.com.br/nba7.m3u8"
-    ],
-    "scraped_at": "2026-12-30T07:45:06Z"
-  },
-  {
-    "category": "NBA",
-    "title": "Philadelphia 76ers vs Sacramento Kings",
-    "start_time": "Dec 30, 2026, 3:00 AM Dec 30, 3:00 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nba-streams-8",
-    "group": "Basketball",
-    "epg_id": "NBA.Basketball.Dummy.us",
-    "streams": [
-      "https://admin2.formaturamaxi.com.br/nba8.m3u8"
-    ],
-    "scraped_at": "2026-12-30T07:45:06Z"
-  },
-  {
-    "category": "NBA",
-    "title": "Houston Rockets vs Los Angeles Lakers",
-    "start_time": "Dec 30, 2026, 3:30 AM Dec 30, 3:30 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nba-streams-9",
-    "group": "Basketball",
-    "epg_id": "NBA.Basketball.Dummy.us",
-    "streams": [
-      "https://admin.formaturamaxi.com.br/nba4.m3u8",
-      "https://admin2.formaturamaxi.com.br/nba4.m3u8",
-      "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/dx5hfbpk7u/out/v1/c14185a397544650b9761d43ad2e8e91/cenc.mpd",
-      "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vdvoy68xd0/out/v1/e20553bb54a2432380925bb88b27b466/cenc.mpd"
-    ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "NFL",
@@ -241,26 +199,12 @@
       "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/lsibpqruq1/out/v1/748887d614a84913ba8bcdf3c82823e6/cenc.mpd",
       "https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/lsibpqruq1/out/v1/748887d614a84913ba8bcdf3c82823e6/cenc.mpd"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "NHL",
-    "title": "IIHF World Junior - Coverage",
-    "start_time": "Dec 29, 2026, 6:00 PM Dec 29, 6:00 PM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nhl-streams-12",
-    "group": "Hockey",
-    "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [
-      "https://admin2.formaturamaxi.com.br/nhl12.m3u8",
-      "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/w0rehjjrwe/out/v1/69a2a7041395406b970598f61680e7cf/cenc.mpd"
-    ],
-    "scraped_at": "2026-12-30T07:45:06Z"
-  },
-  {
-    "category": "NHL",
-    "title": "Columbus Blue Jackets vs Montreal Canadiens",
-    "start_time": "Dec 30, 2026, 12:00 AM Dec 30, 12:00 AM",
+    "title": "Washington Capitals vs New York Islanders",
+    "start_time": "Dec 30, 2026, 9:00 PM Dec 30, 9:00 PM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nhl-streams-1",
     "group": "Hockey",
@@ -268,12 +212,12 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nhl.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "NHL",
-    "title": "Dallas Stars vs Ottawa Senators",
-    "start_time": "Dec 30, 2026, 12:00 AM Dec 30, 12:00 AM",
+    "title": "Buffalo Sabres vs Florida Panthers",
+    "start_time": "Dec 31, 2026, 12:00 AM Dec 31, 12:00 AM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nhl-streams-2",
     "group": "Hockey",
@@ -281,12 +225,12 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nhl2.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "NHL",
-    "title": "Nashville Predators vs Tampa Bay Lightning",
-    "start_time": "Dec 30, 2026, 12:00 AM Dec 30, 12:00 AM",
+    "title": "Edmonton Oilers vs Boston Bruins",
+    "start_time": "Dec 31, 2026, 12:30 AM Dec 31, 12:30 AM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nhl-streams-3",
     "group": "Hockey",
@@ -294,12 +238,12 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nhl3.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "NHL",
-    "title": "Detroit Red Wings vs New York Rangers",
-    "start_time": "Dec 30, 2026, 12:00 AM Dec 30, 12:00 AM",
+    "title": "Seattle Kraken vs Vancouver Canucks",
+    "start_time": "Dec 31, 2026, 2:30 AM Dec 31, 2:30 AM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nhl-streams-4",
     "group": "Hockey",
@@ -307,12 +251,12 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nhl4.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "NHL",
-    "title": "Carolina Hurricanes vs Pittsburgh Penguins",
-    "start_time": "Dec 30, 2026, 12:00 AM Dec 30, 12:00 AM",
+    "title": "Toronto Maple Leafs vs Los Angeles Kings",
+    "start_time": "Dec 31, 2026, 3:00 AM Dec 31, 3:00 AM",
     "is_live": false,
     "stream_page": "https://roxiestreams.su/nhl-streams-5",
     "group": "Hockey",
@@ -320,79 +264,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nhl5.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
-  },
-  {
-    "category": "NHL",
-    "title": "Vegas Golden Knights vs Chicago Blackhawks",
-    "start_time": "Dec 30, 2026, 1:00 AM Dec 30, 1:00 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nhl-streams-6",
-    "group": "Hockey",
-    "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [
-      "https://admin2.formaturamaxi.com.br/nhl6.m3u8"
-    ],
-    "scraped_at": "2026-12-30T07:45:06Z"
-  },
-  {
-    "category": "NHL",
-    "title": "San Jose Sharks vs Calgary Flames",
-    "start_time": "Dec 30, 2026, 1:00 AM Dec 30, 1:00 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/nhl-streams-7",
-    "group": "Hockey",
-    "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [
-      "https://admin2.formaturamaxi.com.br/nhl7.m3u8"
-    ],
-    "scraped_at": "2026-12-30T07:45:06Z"
-  },
-  {
-    "category": "NHL",
-    "title": "St. Louis Blues vs Colorado Avalanche",
-    "start_time": "Dec 30, 2026, 2:00 AM Dec 30, 2:00 AM",
-    "is_live": true,
-    "stream_page": "https://roxiestreams.su/nhl-streams-8",
-    "group": "Hockey",
-    "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-30T07:45:06Z"
-  },
-  {
-    "category": "NHL",
-    "title": "New Jersey Devils vs Utah Mammoth",
-    "start_time": "Dec 30, 2026, 2:00 AM Dec 30, 2:00 AM",
-    "is_live": true,
-    "stream_page": "https://roxiestreams.su/nhl-streams-9",
-    "group": "Hockey",
-    "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-30T07:45:06Z"
-  },
-  {
-    "category": "NHL",
-    "title": "Philadelphia Flyers vs Seattle Kraken",
-    "start_time": "Dec 30, 2026, 2:40 AM Dec 30, 2:40 AM",
-    "is_live": true,
-    "stream_page": "https://roxiestreams.su/nhl-streams-10",
-    "group": "Hockey",
-    "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-30T07:45:06Z"
-  },
-  {
-    "category": "NHL",
-    "title": "Toronto Maple Leafs vs Anaheim Ducks",
-    "start_time": "Dec 30, 2026, 3:00 AM Dec 30, 3:00 AM",
-    "is_live": true,
-    "stream_page": "https://roxiestreams.su/nhl-streams-5",
-    "group": "Hockey",
-    "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [
-      "https://admin2.formaturamaxi.com.br/nhl5.m3u8"
-    ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "Fighting",
@@ -405,7 +277,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/ppv.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "Fighting",
@@ -418,18 +290,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/ppv.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
-  },
-  {
-    "category": "Fighting",
-    "title": "WWE NXT",
-    "start_time": "Dec 30, 2026, 1:00 AM Dec 30, 1:00 AM",
-    "is_live": true,
-    "stream_page": "https://roxiestreams.su/wwe-streams",
-    "group": "Combat Sports",
-    "epg_id": "PPV.EVENTS.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "Fighting",
@@ -443,7 +304,7 @@
       "https://admin2.formaturamaxi.com.br/aew.m3u8",
       "https://admin2.formaturamaxi.com.br/aewalt.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "Fighting",
@@ -456,7 +317,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/ppv.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "Fighting",
@@ -469,7 +330,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/ppv.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "Fighting",
@@ -479,8 +340,10 @@
     "stream_page": "https://roxiestreams.su/wwe-streams",
     "group": "Combat Sports",
     "epg_id": "PPV.EVENTS.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/wwe.m3u8"
+    ],
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "Fighting",
@@ -490,8 +353,23 @@
     "stream_page": "https://roxiestreams.su/wwe-streams",
     "group": "Combat Sports",
     "epg_id": "PPV.EVENTS.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/wwe.m3u8"
+    ],
+    "scraped_at": "2026-12-30T08:03:23Z"
+  },
+  {
+    "category": "Fighting",
+    "title": "WWE NXT",
+    "start_time": "Jan 6, 2027, 1:00 AM Jan 6, 1:00 AM",
+    "is_live": false,
+    "stream_page": "https://roxiestreams.su/wwe-streams",
+    "group": "Combat Sports",
+    "epg_id": "PPV.EVENTS.Dummy.us",
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/wwe.m3u8"
+    ],
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "Motorsports",
@@ -505,7 +383,7 @@
       "https://admin.formaturamaxi.com.br/flo.m3u8",
       "https://admin2.formaturamaxi.com.br/flo.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   },
   {
     "category": "Motorsports",
@@ -520,6 +398,6 @@
       "https://admin.formaturamaxi.com.br/flo2.m3u8",
       "https://admin2.formaturamaxi.com.br/flo.m3u8"
     ],
-    "scraped_at": "2026-12-30T07:45:06Z"
+    "scraped_at": "2026-12-30T08:03:23Z"
   }
 ]
