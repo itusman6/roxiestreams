@@ -117,11 +117,6 @@ https://admin2.formaturamaxi.com.br/aew.m3u8
 #EXTVLCOPT:http-referer=https://roxiestreams.su/aew
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/aewalt.m3u8
-#EXTINF:-1 tvg-id="Combat.Sports.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Jan 1, 2027, 8:45 PM Jan 1, 8:45 PM - AEW: New Years Smash (Mirror 2)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/aew
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/ppv2.m3u8
 #EXTINF:-1 tvg-id="PPV.EVENTS.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Jan 2, 2027, 1:00 AM Jan 2, 1:00 AM - WWE Smackdown
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/wwe-streams
@@ -132,11 +127,6 @@ https://roxiestreams.su/wwe-streams
 #EXTINF:-1 tvg-id="PPV.EVENTS.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Jan 6, 2027, 1:00 AM Jan 6, 1:00 AM - WWE NXT
 https://roxiestreams.su/wwe-streams
 #EXTINF:-1 tvg-id="Racing.Dummy.us" group-title="Motorsports" live="false",[UPCOMING] Dec 31, 2026, 3:00 PM Dec 31, 3:00 PM - Tulsa Shootout
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/floracing-1
-#EXTVLCOPT:http-origin=https://admin.formaturamaxi.com.br
-https://admin.formaturamaxi.com.br/flo.m3u8
-#EXTINF:-1 tvg-id="Racing.Dummy.us" group-title="Motorsports" live="false",[UPCOMING] Dec 31, 2026, 3:00 PM Dec 31, 3:00 PM - Tulsa Shootout (Mirror 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/floracing-1
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
