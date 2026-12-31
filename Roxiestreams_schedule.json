@@ -3,67 +3,83 @@
     "category": "Soccer",
     "title": "Coventry City vs Brentford",
     "start_time": "Dec 30, 2026, 7:30 PM Dec 30, 7:30 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-1",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/brentford.m3u8",
+      "https://admin2.formaturamaxi.com.br/tennis.m3u8"
+    ],
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "Soccer",
     "title": "Crystal Palace vs Bournemouth",
     "start_time": "Dec 30, 2026, 7:30 PM Dec 30, 7:30 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-2",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/golf.m3u8",
+      "https://admin2.formaturamaxi.com.br/now5.m3u8"
+    ],
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "Soccer",
     "title": "Fulham vs Arsenal",
     "start_time": "Dec 30, 2026, 7:30 PM Dec 30, 7:30 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-3",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/foot.m3u8",
+      "https://admin2.formaturamaxi.com.br/sky2.m3u8"
+    ],
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "Soccer",
     "title": "Manchester United vs Sunderland",
     "start_time": "Dec 30, 2026, 7:30 PM Dec 30, 7:30 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-4",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/main.m3u8",
+      "https://admin2.formaturamaxi.com.br/now4.m3u8"
+    ],
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "Soccer",
     "title": "Newcastle vs Nottingham",
     "start_time": "Dec 30, 2026, 7:30 PM Dec 30, 7:30 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-5",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/plus.m3u8"
+    ],
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "Soccer",
     "title": "Dundee United vs Celtic",
     "start_time": "Dec 30, 2026, 7:45 PM Dec 30, 7:45 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-6",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/celtic.m3u8"
+    ],
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "Soccer",
@@ -80,7 +96,7 @@
       "https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/clients/dash/enc/cj9ylmqsf0/out/v1/0ee8b60f8f9f4da2a4ef153a1c5df21b/cenc.mpd",
       "https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/cj9ylmqsf0/out/v1/0ee8b60f8f9f4da2a4ef153a1c5df21b/cenc.mpd?aws_sessionId=47d1cddf-795e-45c4-b031-266761b8e28c"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "Soccer",
@@ -91,20 +107,18 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "NBA",
     "title": "New Orleans Pelicans vs Detroit Pistons",
     "start_time": "Dec 31, 2026, 12:00 AM Dec 31, 12:00 AM",
-    "is_live": false,
+    "is_live": true,
     "stream_page": "https://roxiestreams.su/nba-streams-1",
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
-    "streams": [
-      "https://admin2.formaturamaxi.com.br/nba.m3u8"
-    ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "streams": [],
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "NBA",
@@ -117,7 +131,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba2.m3u8"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "NBA",
@@ -130,7 +144,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba3.m3u8"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "NBA",
@@ -146,7 +160,7 @@
       "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/dx5hfbpk7u/out/v1/c14185a397544650b9761d43ad2e8e91/cenc.mpd",
       "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/vdvoy68xd0/out/v1/e20553bb54a2432380925bb88b27b466/cenc.mpd"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "NBA",
@@ -159,20 +173,18 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba5.m3u8"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "NBA",
     "title": "Houston Rockets vs Golden State Warriors",
     "start_time": "Dec 31, 2026, 3:00 AM Dec 31, 3:00 AM",
     "is_live": false,
-    "stream_page": "https://roxiestreams.su/nba-streams-6",
+    "stream_page": "https://roxiestreams.su/nba-streams-1",
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
-    "streams": [
-      "https://admin2.formaturamaxi.com.br/nba6.m3u8"
-    ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "streams": [],
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "NFL",
@@ -188,7 +200,7 @@
       "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/lsibpqruq1/out/v1/748887d614a84913ba8bcdf3c82823e6/cenc.mpd",
       "https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/lsibpqruq1/out/v1/748887d614a84913ba8bcdf3c82823e6/cenc.mpd"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "NHL",
@@ -201,7 +213,7 @@
     "streams": [
       "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/w0rehjjrwe/out/v1/69a2a7041395406b970598f61680e7cf/cenc.mpd"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "NHL",
@@ -212,21 +224,18 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "NHL",
     "title": "Buffalo Sabres vs Florida Panthers",
     "start_time": "Dec 31, 2026, 12:00 AM Dec 31, 12:00 AM",
-    "is_live": false,
+    "is_live": true,
     "stream_page": "https://roxiestreams.su/nhl-streams-2",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [
-      "https://admin2.formaturamaxi.com.br/nhl.m3u8",
-      "https://admin2.formaturamaxi.com.br/nhl2.m3u8"
-    ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "streams": [],
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "NHL",
@@ -239,7 +248,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nhl3.m3u8"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "NHL",
@@ -252,7 +261,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nhl4.m3u8"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "NHL",
@@ -263,23 +272,9 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [
-      "https://admin2.formaturamaxi.com.br/nhl5.m3u8"
+      "https://admin.formaturamaxi.com.br/nhl5.m3u8"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
-  },
-  {
-    "category": "Fighting",
-    "title": "AEW",
-    "start_time": "Dec 31, 2026, 1:00 AM Dec 31, 1:00 AM",
-    "is_live": false,
-    "stream_page": "https://roxiestreams.su/aew",
-    "group": "Combat Sports",
-    "epg_id": "Combat.Sports.Dummy.us",
-    "streams": [
-      "https://admin2.formaturamaxi.com.br/aew.m3u8",
-      "https://admin2.formaturamaxi.com.br/aewalt.m3u8"
-    ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "Fighting",
@@ -292,7 +287,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/ppv.m3u8"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "Fighting",
@@ -305,7 +300,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/ppv.m3u8"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "Fighting",
@@ -318,7 +313,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/wwe.m3u8"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "Fighting",
@@ -331,7 +326,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/wwe.m3u8"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "Fighting",
@@ -344,7 +339,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/wwe.m3u8"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "Motorsports",
@@ -357,7 +352,7 @@
     "streams": [
       "https://admin.formaturamaxi.com.br/flo.m3u8"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   },
   {
     "category": "Motorsports",
@@ -370,6 +365,6 @@
     "streams": [
       "https://admin.formaturamaxi.com.br/flo.m3u8"
     ],
-    "scraped_at": "2026-12-30T23:03:53Z"
+    "scraped_at": "2026-12-31T00:03:55Z"
   }
 ]
