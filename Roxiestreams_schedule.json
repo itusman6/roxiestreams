@@ -11,7 +11,7 @@
       "https://admin2.formaturamaxi.com.br/brentford.m3u8",
       "https://admin2.formaturamaxi.com.br/tennis.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "Soccer",
@@ -25,7 +25,7 @@
       "https://admin2.formaturamaxi.com.br/golf.m3u8",
       "https://admin2.formaturamaxi.com.br/now5.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "Soccer",
@@ -39,7 +39,7 @@
       "https://admin2.formaturamaxi.com.br/foot.m3u8",
       "https://admin2.formaturamaxi.com.br/sky2.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "Soccer",
@@ -53,7 +53,7 @@
       "https://admin2.formaturamaxi.com.br/main.m3u8",
       "https://admin2.formaturamaxi.com.br/now4.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "Soccer",
@@ -66,7 +66,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/plus.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "Soccer",
@@ -77,10 +77,9 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [
-      "https://admin2.formaturamaxi.com.br/celtic.m3u8",
-      "https://admin2.formaturamaxi.com.br/plus.m3u8"
+      "https://admin2.formaturamaxi.com.br/celtic.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "Soccer",
@@ -97,7 +96,7 @@
       "https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/clients/dash/enc/cj9ylmqsf0/out/v1/0ee8b60f8f9f4da2a4ef153a1c5df21b/cenc.mpd",
       "https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/cj9ylmqsf0/out/v1/0ee8b60f8f9f4da2a4ef153a1c5df21b/cenc.mpd?aws_sessionId=47d1cddf-795e-45c4-b031-266761b8e28c"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "Soccer",
@@ -111,7 +110,7 @@
       "https://admin2.formaturamaxi.com.br/liverpool.m3u8",
       "https://admin2.formaturamaxi.com.br/now.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "NBA",
@@ -125,7 +124,7 @@
       "https://admin2.formaturamaxi.com.br/nba.m3u8",
       "https://admin2.formaturamaxi.com.br/nba2.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "NBA",
@@ -138,7 +137,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba2.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "NBA",
@@ -151,29 +150,34 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba3.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "NBA",
     "title": "Philadelphia 76ers vs Phoenix Suns",
     "start_time": "Dec 31, 2026, 2:00 AM Dec 31, 2:00 AM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/nba-streams-4",
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/nba4.m3u8",
+      "https://admin2.formaturamaxi.com.br/nba4alt.m3u8"
+    ],
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "NBA",
     "title": "New York Knicks vs Utah Jazz",
     "start_time": "Dec 31, 2026, 2:00 AM Dec 31, 2:00 AM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/nba-streams-5",
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/nba5.m3u8"
+    ],
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "NBA",
@@ -187,7 +191,7 @@
       "https://admin2.formaturamaxi.com.br/nba.m3u8",
       "https://admin2.formaturamaxi.com.br/nba2.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "NFL",
@@ -203,7 +207,7 @@
       "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/lsibpqruq1/out/v1/748887d614a84913ba8bcdf3c82823e6/cenc.mpd",
       "https://otte.cache.aiv-cdn.net/iad-nitro/live/clients/dash/enc/lsibpqruq1/out/v1/748887d614a84913ba8bcdf3c82823e6/cenc.mpd"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "NHL",
@@ -217,7 +221,7 @@
       "https://admin2.formaturamaxi.com.br/nhl12.m3u8",
       "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/w0rehjjrwe/out/v1/69a2a7041395406b970598f61680e7cf/cenc.mpd"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "NHL",
@@ -230,18 +234,20 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nhl.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "NHL",
     "title": "Buffalo Sabres vs Florida Panthers",
     "start_time": "Dec 31, 2026, 12:00 AM Dec 31, 12:00 AM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/nhl-streams-2",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/nhl2.m3u8"
+    ],
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "NHL",
@@ -252,7 +258,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "NHL",
@@ -263,7 +269,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "NHL",
@@ -274,7 +280,7 @@
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "Fighting",
@@ -285,7 +291,7 @@
     "group": "Combat Sports",
     "epg_id": "Combat.Sports.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "Fighting",
@@ -296,7 +302,7 @@
     "group": "Combat Sports",
     "epg_id": "Combat.Sports.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "Fighting",
@@ -307,7 +313,7 @@
     "group": "Combat Sports",
     "epg_id": "Combat.Sports.Dummy.us",
     "streams": [],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "Fighting",
@@ -320,7 +326,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/wwe.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "Fighting",
@@ -333,7 +339,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/wwe.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "Fighting",
@@ -346,7 +352,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/wwe.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "Motorsports",
@@ -359,7 +365,7 @@
     "streams": [
       "https://admin.formaturamaxi.com.br/flo.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   },
   {
     "category": "Motorsports",
@@ -372,6 +378,6 @@
     "streams": [
       "https://admin.formaturamaxi.com.br/flo.m3u8"
     ],
-    "scraped_at": "2026-12-31T05:03:52Z"
+    "scraped_at": "2026-12-31T06:03:54Z"
   }
 ]
