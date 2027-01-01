@@ -3,12 +3,14 @@
     "category": "Soccer",
     "title": "Millwall vs Wolves",
     "start_time": "Jan 1, 2027, 12:30 PM Jan 1, 12:30 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-1",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/cbssn.m3u8"
+    ],
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Soccer",
@@ -19,7 +21,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Soccer",
@@ -30,7 +32,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Soccer",
@@ -41,7 +43,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Soccer",
@@ -52,7 +54,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Soccer",
@@ -63,7 +65,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Soccer",
@@ -74,7 +76,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Soccer",
@@ -84,8 +86,10 @@
     "stream_page": "https://roxiestreams.su/soccer-streams-1",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/cbssn.m3u8"
+    ],
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Soccer",
@@ -96,7 +100,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Soccer",
@@ -107,7 +111,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Soccer",
@@ -118,7 +122,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Soccer",
@@ -129,20 +133,18 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Soccer",
     "title": "Al Nassr vs Al Hilal",
     "start_time": "Jan 1, 2027, 4:30 PM Jan 1, 4:30 PM",
-    "is_live": false,
+    "is_live": true,
     "stream_page": "https://roxiestreams.su/soccer-streams-11",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [
-      "https://admin.formaturamaxi.com.br/fs2.m3u8"
-    ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "streams": [],
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Soccer",
@@ -153,7 +155,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Soccer",
@@ -164,6 +166,9 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [
+      "https://admin.formaturamaxi.com.br/fs2.m3u8",
+      "https://admin.shadow-ran.online/fs2.m3u8",
+      "https://admin2.formaturamaxi.com.br/fs2.m3u8",
       "https://admin2.formaturamaxi.com.br/main.m3u8",
       "https://admin2.formaturamaxi.com.br/usa.m3u8",
       "https://otte.cache.aiv-cdn.net/dub-nitro/live/clients/dash/enc/1wlv9dr4vx/out/v1/632322be5f1047acb2472f90f8857182/cenc.mpd",
@@ -172,7 +177,7 @@
       "https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/clients/dash/enc/cj9ylmqsf0/out/v1/0ee8b60f8f9f4da2a4ef153a1c5df21b/cenc.mpd",
       "https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/cj9ylmqsf0/out/v1/0ee8b60f8f9f4da2a4ef153a1c5df21b/cenc.mpd?aws_sessionId=47d1cddf-795e-45c4-b031-266761b8e28c"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "NBA",
@@ -183,10 +188,12 @@
     "group": "Basketball",
     "epg_id": "NBA.Basketball.Dummy.us",
     "streams": [
+      "https://admin.formaturamaxi.com.br/fs2.m3u8",
       "https://admin.formaturamaxi.com.br/nba.m3u8",
+      "https://admin2.formaturamaxi.com.br/fs2.m3u8",
       "https://admin2.formaturamaxi.com.br/nba.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "NBA",
@@ -199,7 +206,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba2.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "NBA",
@@ -212,7 +219,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba3.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "NBA",
@@ -225,7 +232,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba4.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "NBA",
@@ -238,7 +245,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba5.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "NBA",
@@ -251,7 +258,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba6.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "NFL",
@@ -266,7 +273,7 @@
       "https://admin2.formaturamaxi.com.br/nflalt.m3u8",
       "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "NFL",
@@ -280,7 +287,7 @@
       "https://admin.formaturamaxi.com.br/nfl2.m3u8",
       "https://admin2.formaturamaxi.com.br/nfl2.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "NHL",
@@ -293,7 +300,7 @@
     "streams": [
       "https://admin.formaturamaxi.com.br/nhl.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "NHL",
@@ -306,7 +313,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nhl2.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "NHL",
@@ -319,7 +326,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nhl3.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "NHL",
@@ -332,7 +339,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nhl4.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "NHL",
@@ -346,7 +353,7 @@
       "https://admin2.formaturamaxi.com.br/nhl2.m3u8",
       "https://admin2.formaturamaxi.com.br/nhl5.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Fighting",
@@ -360,7 +367,7 @@
       "https://admin2.formaturamaxi.com.br/aew.m3u8",
       "https://admin2.formaturamaxi.com.br/aewalt.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Fighting",
@@ -371,9 +378,11 @@
     "group": "Combat Sports",
     "epg_id": "PPV.EVENTS.Dummy.us",
     "streams": [
+      "https://admin2.formaturamaxi.com.br/aew.m3u8",
+      "https://admin2.formaturamaxi.com.br/aewalt.m3u8",
       "https://admin2.formaturamaxi.com.br/wwe.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Fighting",
@@ -384,9 +393,11 @@
     "group": "Combat Sports",
     "epg_id": "PPV.EVENTS.Dummy.us",
     "streams": [
+      "https://admin2.formaturamaxi.com.br/aew.m3u8",
+      "https://admin2.formaturamaxi.com.br/aewalt.m3u8",
       "https://admin2.formaturamaxi.com.br/wwe.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Fighting",
@@ -397,9 +408,11 @@
     "group": "Combat Sports",
     "epg_id": "PPV.EVENTS.Dummy.us",
     "streams": [
+      "https://admin2.formaturamaxi.com.br/aew.m3u8",
+      "https://admin2.formaturamaxi.com.br/aewalt.m3u8",
       "https://admin2.formaturamaxi.com.br/wwe.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Fighting",
@@ -413,7 +426,7 @@
       "https://admin2.formaturamaxi.com.br/aew.m3u8",
       "https://admin2.formaturamaxi.com.br/aewalt.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Fighting",
@@ -430,7 +443,7 @@
       "https://admin2.formaturamaxi.com.br/nbc.m3u8",
       "https://admin2.formaturamaxi.com.br/ncaa.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   },
   {
     "category": "Motorsports",
@@ -443,6 +456,6 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/flo.m3u8"
     ],
-    "scraped_at": "2027-01-01T16:30:29Z"
+    "scraped_at": "2027-01-01T17:07:14Z"
   }
 ]
