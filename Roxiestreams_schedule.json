@@ -10,130 +10,151 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/cbssn.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Soccer",
     "title": "AFC Wimbledon vs Peterborough",
     "start_time": "Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-2",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/peter.m3u8"
+    ],
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Soccer",
     "title": "Birmingham City vs Portsmouth",
     "start_time": "Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-3",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/birm.m3u8"
+    ],
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Soccer",
     "title": "West Bromwich vs Stoke City",
     "start_time": "Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-4",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/plus.m3u8"
+    ],
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Soccer",
     "title": "Accrington Stanley vs Shrewsbury Town",
     "start_time": "Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-5",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/football.m3u8"
+    ],
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Soccer",
     "title": "Norwich City vs Lincoln City",
     "start_time": "Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-6",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/norwich.m3u8"
+    ],
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Soccer",
     "title": "Wrexham vs Bolton Wanderers",
     "start_time": "Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-7",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/wrexham.m3u8"
+    ],
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Soccer",
     "title": "Bristol City vs West Ham",
     "start_time": "Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-1",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [
       "https://admin2.formaturamaxi.com.br/cbssn.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Soccer",
     "title": "Middlesbrough vs Preston North End",
     "start_time": "Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-8",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/middle.m3u8"
+    ],
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Soccer",
     "title": "Crewe Alexandra vs Oldham Athletic",
     "start_time": "Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-9",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/middle.m3u8",
+      "https://admin2.formaturamaxi.com.br/oldham.m3u8"
+    ],
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Soccer",
     "title": "Port Vale vs Fleetwood Town",
     "start_time": "Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-10",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/port.m3u8"
+    ],
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Soccer",
     "title": "Southampton vs Cardiff",
     "start_time": "Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM",
-    "is_live": true,
+    "is_live": false,
     "stream_page": "https://roxiestreams.su/soccer-streams-14",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/south.m3u8"
+    ],
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Soccer",
@@ -144,7 +165,7 @@
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
     "streams": [],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Soccer",
@@ -154,8 +175,10 @@
     "stream_page": "https://roxiestreams.su/soccer-streams-5",
     "group": "Soccer",
     "epg_id": "Soccer.Dummy.us",
-    "streams": [],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "streams": [
+      "https://admin2.formaturamaxi.com.br/football.m3u8"
+    ],
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Soccer",
@@ -174,7 +197,7 @@
       "https://otte.live.fly.ww.aiv-cdn.net/iad-nitro/live/clients/dash/enc/cj9ylmqsf0/out/v1/0ee8b60f8f9f4da2a4ef153a1c5df21b/cenc.mpd",
       "https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/cj9ylmqsf0/out/v1/0ee8b60f8f9f4da2a4ef153a1c5df21b/cenc.mpd?aws_sessionId=47d1cddf-795e-45c4-b031-266761b8e28c"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "NBA",
@@ -188,7 +211,7 @@
       "https://admin.formaturamaxi.com.br/nba.m3u8",
       "https://admin2.formaturamaxi.com.br/nba.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "NBA",
@@ -201,7 +224,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba2.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "NBA",
@@ -214,7 +237,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba3.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "NBA",
@@ -227,7 +250,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba4.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "NBA",
@@ -240,7 +263,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba5.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "NBA",
@@ -253,7 +276,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nba6.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "NFL",
@@ -268,7 +291,7 @@
       "https://admin2.formaturamaxi.com.br/nflalt.m3u8",
       "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "NFL",
@@ -282,20 +305,18 @@
       "https://admin.formaturamaxi.com.br/nfl2.m3u8",
       "https://admin2.formaturamaxi.com.br/nfl2.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "NHL",
     "title": "Florida Panthers vs Nashville Predators",
     "start_time": "Jan 1, 2027, 7:00 PM Jan 1, 7:00 PM",
-    "is_live": false,
+    "is_live": true,
     "stream_page": "https://roxiestreams.su/nhl-streams-1",
     "group": "Hockey",
     "epg_id": "NHL.Hockey.Dummy.us",
-    "streams": [
-      "https://admin.formaturamaxi.com.br/nhl.m3u8"
-    ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "streams": [],
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "NHL",
@@ -308,7 +329,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nhl2.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "NHL",
@@ -321,7 +342,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nhl3.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "NHL",
@@ -334,7 +355,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/nhl4.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "NHL",
@@ -348,7 +369,7 @@
       "https://admin2.formaturamaxi.com.br/nhl2.m3u8",
       "https://admin2.formaturamaxi.com.br/nhl5.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Fighting",
@@ -362,7 +383,7 @@
       "https://admin2.formaturamaxi.com.br/aew.m3u8",
       "https://admin2.formaturamaxi.com.br/aewalt.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Fighting",
@@ -375,7 +396,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/wwe.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Fighting",
@@ -388,7 +409,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/wwe.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Fighting",
@@ -401,7 +422,7 @@
     "streams": [
       "https://admin2.formaturamaxi.com.br/wwe.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Fighting",
@@ -415,7 +436,7 @@
       "https://admin2.formaturamaxi.com.br/aew.m3u8",
       "https://admin2.formaturamaxi.com.br/aewalt.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Fighting",
@@ -432,7 +453,7 @@
       "https://admin2.formaturamaxi.com.br/nbc.m3u8",
       "https://admin2.formaturamaxi.com.br/ncaa.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   },
   {
     "category": "Motorsports",
@@ -443,8 +464,9 @@
     "group": "Motorsports",
     "epg_id": "Racing.Dummy.us",
     "streams": [
+      "https://admin.formaturamaxi.com.br/flo.m3u8",
       "https://admin2.formaturamaxi.com.br/flo.m3u8"
     ],
-    "scraped_at": "2027-01-01T18:04:38Z"
+    "scraped_at": "2027-01-01T19:04:34Z"
   }
 ]
