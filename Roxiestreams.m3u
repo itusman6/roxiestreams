@@ -3,17 +3,12 @@
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-1
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/fsp.m3u8
+https://admin2.formaturamaxi.com.br/cbssn.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM - AFC Wimbledon vs Peterborough
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-2
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/golf.m3u8
-#EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM - AFC Wimbledon vs Peterborough (Mirror 1)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-2
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/now5.m3u8
+https://admin2.formaturamaxi.com.br/plus.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM - Birmingham City vs Portsmouth
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-3
@@ -38,7 +33,7 @@ https://admin2.formaturamaxi.com.br/now4.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-5
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/plus.m3u8
+https://admin2.formaturamaxi.com.br/football.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM - Norwich City vs Lincoln City
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-6
@@ -72,14 +67,11 @@ https://admin2.formaturamaxi.com.br/usa.m3u8
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/ply.m3u8
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM - Port Vale vs Fleetwood Town
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-10
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/cbssn.m3u8
+https://roxiestreams.su/soccer-streams-10
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Jan 1, 2027, 4:30 PM Jan 1, 4:30 PM - Al Nassr vs Al Hilal
 https://roxiestreams.su/soccer-streams-11
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Jan 1, 2027, 5:30 PM Jan 1, 5:30 PM - Burnley vs Sheffield United
-https://roxiestreams.su/soccer-streams-12
+https://roxiestreams.su/soccer-streams-5
 #EXTINF:-1 tvg-id="Soccer.Dummy.us" group-title="Soccer" live="false",[UPCOMING] Jan 1, 2027, 8:00 PM Jan 1, 8:00 PM - Leeds vs Everton
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-13
@@ -90,100 +82,93 @@ https://admin2.formaturamaxi.com.br/bein.m3u8
 #EXTVLCOPT:http-referer=https://roxiestreams.su/soccer-streams-13
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/beines.m3u8
-#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Dec 31, 2026, 6:00 PM Dec 31, 6:00 PM - San Antonio Spurs vs Charlotte Hornets
+#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Jan 1, 2027, 10:00 PM Jan 1, 10:00 PM - San Antonio Spurs vs Washington Wizards
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nba-streams-1
 #EXTVLCOPT:http-origin=https://admin.formaturamaxi.com.br
 https://admin.formaturamaxi.com.br/nba.m3u8
-#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Dec 31, 2026, 6:00 PM Dec 31, 6:00 PM - San Antonio Spurs vs Charlotte Hornets (Mirror 1)
+#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Jan 1, 2027, 10:00 PM Jan 1, 10:00 PM - San Antonio Spurs vs Washington Wizards (Mirror 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nba-streams-1
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/nba.m3u8
-#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Dec 31, 2026, 8:00 PM Dec 31, 8:00 PM - Milwaukee Bucks vs Atlanta Hawks
+#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Jan 2, 2027, 12:30 AM Jan 2, 12:30 AM - Orlando Magic vs Detroit Pistons
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nba-streams-2
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/nba2.m3u8
-#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Dec 31, 2026, 8:00 PM Dec 31, 8:00 PM - Los Angeles Clippers vs Cleveland Cavaliers
+#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Jan 2, 2027, 12:30 AM Jan 2, 12:30 AM - Los Angeles Clippers vs Toronto Raptors
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nba-streams-3
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/nba3.m3u8
-#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Dec 31, 2026, 8:00 PM Dec 31, 8:00 PM - Orlando Magic vs Indiana Pacers
+#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Jan 2, 2027, 1:00 AM Jan 2, 1:00 AM - Philadelphia 76ers vs Milwaukee Bucks
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nba-streams-4
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/nba4.m3u8
-#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Dec 31, 2026, 9:00 PM Dec 31, 9:00 PM - Denver Nuggets vs Minnesota Timberwolves
+#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Jan 2, 2027, 1:30 AM Jan 2, 1:30 AM - Dallas Mavericks vs Houston Rockets
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nba-streams-5
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/nba5.m3u8
-#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Dec 31, 2026, 11:00 PM Dec 31, 11:00 PM - Brooklyn Nets vs Sacramento Kings
+#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Jan 2, 2027, 2:30 AM Jan 2, 2:30 AM - Boston Celtics vs Utah Jazz
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nba-streams-6
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/nba6.m3u8
-#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Jan 1, 2027, 1:00 AM Jan 1, 1:00 AM - Los Angeles Lakers vs New Orleans Pelicans
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Jan 2, 2027, 9:30 PM Jan 2, 9:30 PM - Washington Commanders vs Jacksonville Jaguars
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/nba-streams-7
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-1
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/lakers.m3u8
-#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Jan 1, 2027, 1:00 AM Jan 1, 1:00 AM - Los Angeles Lakers vs New Orleans Pelicans (Mirror 1)
+https://admin2.formaturamaxi.com.br/abbiecadabri.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Jan 2, 2027, 9:30 PM Jan 2, 9:30 PM - Washington Commanders vs Jacksonville Jaguars (Mirror 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/nba-streams-7
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-1
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/nba7.m3u8
-#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Jan 1, 2027, 1:00 AM Jan 1, 1:00 AM - Miami Heat vs Oklahoma City Thunder
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/nba-streams-8
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/nba8.m3u8
-#EXTINF:-1 tvg-id="NBA.Basketball.Dummy.us" group-title="Basketball" live="false",[UPCOMING] Jan 1, 2027, 2:00 AM Jan 1, 2:00 AM - New York Knicks vs Phoenix Suns
-https://roxiestreams.su/nba-streams-1
-#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="true",[LIVE] Jan 1, 2027, 1:15 AM Jan 1, 1:15 AM - Baltimore Ravens vs Cincinnati Bengals
+https://admin2.formaturamaxi.com.br/nflalt.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Jan 2, 2027, 9:30 PM Jan 2, 9:30 PM - Washington Commanders vs Jacksonville Jaguars (Mirror 2)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-1
 #EXTVLCOPT:http-origin=https://otte.cache.aiv-cdn.net
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=385ceb9714b75e0cef61254f80b31002:18dce92a2891fee68d21ede5173230f8
 https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/cscevwljkq/out/v1/972185041b244140860b7d56398e9aaf/cenc.mpd
-#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Dec 31, 2026, 9:00 PM Dec 31, 9:00 PM - IIHF World Junior - Coverage
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Jan 3, 2027, 1:00 AM Jan 3, 1:00 AM - Kansas City Chiefs vs Los Angeles Chargers
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/nhl-streams-9
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-2
+#EXTVLCOPT:http-origin=https://admin.formaturamaxi.com.br
+https://admin.formaturamaxi.com.br/nfl2.m3u8
+#EXTINF:-1 tvg-id="Football.Dummy.us" group-title="Football" live="false",[UPCOMING] Jan 3, 2027, 1:00 AM Jan 3, 1:00 AM - Kansas City Chiefs vs Los Angeles Chargers (Mirror 1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/nfl-streams-2
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/nhl9.m3u8
-#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Dec 31, 2026, 7:00 PM Dec 31, 7:00 PM - Pittsburgh Penguins vs Ottawa Senators
+https://admin2.formaturamaxi.com.br/nfl2.m3u8
+#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Jan 1, 2027, 7:00 PM Jan 1, 7:00 PM - Florida Panthers vs Nashville Predators
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nhl-streams-1
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/nhl.m3u8
-#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Dec 31, 2026, 7:00 PM Dec 31, 7:00 PM - Carolina Hurricanes vs Detroit Red Wings
+#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Jan 1, 2027, 8:00 PM Jan 1, 8:00 PM - Boston Bruins vs Chicago Blackhawks
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nhl-streams-2
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/nhl2.m3u8
-#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Dec 31, 2026, 7:00 PM Dec 31, 7:00 PM - Montreal Canadiens vs Tampa Bay Lightning
+#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Jan 1, 2027, 9:00 PM Jan 1, 9:00 PM - New Jersey Devils vs Anaheim Ducks
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nhl-streams-3
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/nhl3.m3u8
-#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Dec 31, 2026, 7:00 PM Dec 31, 7:00 PM - Washington Capitals vs Columbus Blue Jackets
+#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Jan 1, 2027, 9:00 PM Jan 1, 9:00 PM - Philadelphia Flyers vs San Jose Sharks
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nhl-streams-4
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/nhl4.m3u8
-#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Dec 31, 2026, 8:00 PM Dec 31, 8:00 PM - St. Louis Blues vs Vegas Golden Knights
+#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Jan 1, 2027, 11:00 PM Jan 1, 11:00 PM - Minnesota Wild vs Pittsburgh Penguins
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/nhl-streams-5
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
 https://admin2.formaturamaxi.com.br/nhl5.m3u8
-#EXTINF:-1 tvg-id="NHL.Hockey.Dummy.us" group-title="Hockey" live="false",[UPCOMING] Dec 31, 2026, 11:00 PM Dec 31, 11:00 PM - Colorado Avalanche vs Utah Mammoth
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
-#EXTVLCOPT:http-referer=https://roxiestreams.su/nhl-streams-6
-#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
-https://admin2.formaturamaxi.com.br/nhl6.m3u8
 #EXTINF:-1 tvg-id="Combat.Sports.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Jan 1, 2027, 8:45 PM Jan 1, 8:45 PM - AEW: New Years Smash
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/aew
@@ -203,12 +188,39 @@ https://admin2.formaturamaxi.com.br/wwe.m3u8
 https://roxiestreams.su/wwe-streams
 #EXTINF:-1 tvg-id="PPV.EVENTS.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Jan 6, 2027, 1:00 AM Jan 6, 1:00 AM - WWE NXT
 https://roxiestreams.su/wwe-streams
-#EXTINF:-1 tvg-id="Racing.Dummy.us" group-title="Motorsports" live="true",[LIVE] Dec 31, 2026, 3:00 PM Dec 31, 3:00 PM - Tulsa Shootout
+#EXTINF:-1 tvg-id="Combat.Sports.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Jan 7, 2027, 1:00 AM Jan 7, 1:00 AM - AEW
+https://roxiestreams.su/aew
+#EXTINF:-1 tvg-id="Combat.Sports.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Jan 8, 2027, 1:00 AM Jan 8, 1:00 AM - TNA
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/ppv-streams-1
+#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
+https://admin2.formaturamaxi.com.br/abc.m3u8
+#EXTINF:-1 tvg-id="Combat.Sports.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Jan 8, 2027, 1:00 AM Jan 8, 1:00 AM - TNA (Mirror 1)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/ppv-streams-1
+#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
+https://admin2.formaturamaxi.com.br/cbs.m3u8
+#EXTINF:-1 tvg-id="Combat.Sports.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Jan 8, 2027, 1:00 AM Jan 8, 1:00 AM - TNA (Mirror 2)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/ppv-streams-1
+#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
+https://admin2.formaturamaxi.com.br/cnn.m3u8
+#EXTINF:-1 tvg-id="Combat.Sports.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Jan 8, 2027, 1:00 AM Jan 8, 1:00 AM - TNA (Mirror 3)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/ppv-streams-1
+#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
+https://admin2.formaturamaxi.com.br/nbc.m3u8
+#EXTINF:-1 tvg-id="Combat.Sports.Dummy.us" group-title="Combat Sports" live="false",[UPCOMING] Jan 8, 2027, 1:00 AM Jan 8, 1:00 AM - TNA (Mirror 4)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referer=https://roxiestreams.su/ppv-streams-1
+#EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
+https://admin2.formaturamaxi.com.br/ncaa.m3u8
+#EXTINF:-1 tvg-id="Racing.Dummy.us" group-title="Motorsports" live="false",[UPCOMING] Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM - Tulsa Shootout
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/floracing-1
 #EXTVLCOPT:http-origin=https://admin.formaturamaxi.com.br
 https://admin.formaturamaxi.com.br/flo.m3u8
-#EXTINF:-1 tvg-id="Racing.Dummy.us" group-title="Motorsports" live="true",[LIVE] Dec 31, 2026, 3:00 PM Dec 31, 3:00 PM - Tulsa Shootout (Mirror 1)
+#EXTINF:-1 tvg-id="Racing.Dummy.us" group-title="Motorsports" live="false",[UPCOMING] Jan 1, 2027, 3:00 PM Jan 1, 3:00 PM - Tulsa Shootout (Mirror 1)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referer=https://roxiestreams.su/floracing-1
 #EXTVLCOPT:http-origin=https://admin2.formaturamaxi.com.br
